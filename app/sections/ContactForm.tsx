@@ -11,11 +11,12 @@ type Errors = { name?: string; email?: string; message?: string };
 
 export function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
-  const [note, setNote] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
@@ -28,16 +29,23 @@ export function ContactForm() {
 
     setErrors(next);
     if (Object.keys(next).length > 0) {
-      setNote("");
+      setStatus("idle");
       return;
     }
 
-    const subject = `Message from ${name} via portfolio`;
-    const body = `${message}\n\n— ${name} (${email})`;
-    window.location.href =
-      `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(body)}`;
-    setNote("Opening your e-mail app…");
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (!response.ok) throw new Error("send failed");
+      form.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -75,11 +83,26 @@ export function ContactForm() {
       <p className="text-small text-ink-muted">* Required fields</p>
       </div>
       <div className="flex flex-col items-stretch gap-4 md:items-start">
-        <Button type="submit" size="lg" className="w-full md:w-auto">
+        <Button type="submit" size="lg" disabled={status === "sending"} className="w-full md:w-auto">
           Send message
         </Button>
-        <p role="status" aria-live="polite" className="text-small text-accent">
-          {note}
+        <p className="text-small text-ink-muted">I usually reply within 1–2 working days.</p>
+        <p
+          role="status"
+          aria-live="polite"
+          className={`text-small ${status === "error" ? "text-danger" : "text-accent"}`}
+        >
+          {status === "sending" && "Sending…"}
+          {status === "success" && "Thank you, your message has been sent."}
+          {status === "error" && (
+            <>
+              Could not send the message. Please write to{" "}
+              <a href={`mailto:${EMAIL}`} className="underline underline-offset-link">
+                {EMAIL}
+              </a>
+              .
+            </>
+          )}
         </p>
       </div>
     </form>

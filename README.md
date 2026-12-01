@@ -50,6 +50,15 @@ npm run lint
 - `assets/`: зображення і декор;
 - `docs/`: план сайту.
 
+## Форма заявки
+
+Форма відправляє заявку на `/api/contact` (`app/api/contact/route.ts`), звідти лист іде через Resend. Потрібні змінні середовища:
+
+- `RESEND_API_KEY`: ключ Resend (локально в `.env.local`, на Vercel в Settings, Environment Variables);
+- `CONTACT_TO_EMAIL`: куди приходять заявки (необов’язково, за замовчуванням адреса з контактів).
+
+Ключі не потрапляють у репозиторій: `.env*` у `.gitignore`.
+
 ## Публікація
 
 Сайт і Storybook деплоїться на Vercel з гілки `main`. Storybook збирається в `public/storybook` командою `npm run build` і відкривається за адресою `/storybook/`.
