@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
+import { validateContact } from "@/app/sections/contactValidation";
 
 const TO = process.env.CONTACT_TO_EMAIL ?? "okulevycholha@gmail.com";
 
-function clean(value: unknown, max: number) {
-  return typeof value === "string" ? value.trim().slice(0, max) : "";
+function clean(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
 }
 
 export async function POST(request: Request) {
@@ -19,11 +20,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "bad-request" }, { status: 400 });
   }
 
-  const name = clean(payload.name, 120);
-  const email = clean(payload.email, 200);
-  const message = clean(payload.message, 5000);
-  if (!name || !/^\S+@\S+\.\S+$/.test(email) || !message) {
-    return NextResponse.json({ error: "invalid" }, { status: 400 });
+  const name = clean(payload.name);
+  const email = clean(payload.email);
+  const message = clean(payload.message);
+  const errors = validateContact({ name, email, message });
+  if (Object.keys(errors).length > 0) {
+    return NextResponse.json({ error: "invalid", errors }, { status: 400 });
   }
 
   const response = await fetch("https://api.resend.com/emails", {

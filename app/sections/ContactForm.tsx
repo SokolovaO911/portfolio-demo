@@ -4,14 +4,16 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Button } from "@/components/Button/Button";
 import { FormField } from "@/components/FormField/FormField";
+import { MESSAGE_MAX, validateContact } from "./contactValidation";
+import type { ContactErrors } from "./contactValidation";
 
 const EMAIL = "okulevycholha@gmail.com";
 
-type Errors = { name?: string; email?: string; message?: string };
-
 export function ContactForm() {
-  const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  const errorList = Object.values(errors).filter(Boolean);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -21,12 +23,7 @@ export function ContactForm() {
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
 
-    const next: Errors = {};
-    if (!name) next.name = "Enter your name.";
-    if (!email) next.email = "Enter your e-mail address.";
-    else if (!/^\S+@\S+\.\S+$/.test(email)) next.email = "Enter a valid e-mail address.";
-    if (!message) next.message = "Enter your message.";
-
+    const next = validateContact({ name, email, message });
     setErrors(next);
     if (Object.keys(next).length > 0) {
       setStatus("idle");
@@ -40,6 +37,14 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message }),
       });
+      if (response.status === 400) {
+        const body = await response.json().catch(() => null);
+        if (body?.errors) {
+          setErrors(body.errors);
+          setStatus("idle");
+          return;
+        }
+      }
       if (!response.ok) throw new Error("send failed");
       form.reset();
       setStatus("success");
@@ -50,6 +55,16 @@ export function ContactForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} className="flex flex-col gap-6">
+      {errorList.length > 0 ? (
+        <div role="alert" className="flex flex-col gap-2 border border-danger p-4 text-small text-danger">
+          <p className="text-caption uppercase">Fix the following</p>
+          <ul className="list-disc pl-6">
+            {errorList.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <FormField
         label="Your name"
         name="name"
@@ -64,7 +79,7 @@ export function ContactForm() {
         name="email"
         type="email"
         autoComplete="email"
-        placeholder="Your e-mail"
+        placeholder="name@example.com"
         required
         error={Boolean(errors.email)}
         errorMessage={errors.email}
@@ -76,11 +91,14 @@ export function ContactForm() {
         multiline
         rows={6}
         placeholder="Text here.."
+        aria-describedby="message-hint"
         required
         error={Boolean(errors.message)}
         errorMessage={errors.message}
       />
-      <p className="text-small text-ink-muted">* Required fields</p>
+      <p id="message-hint" className="text-small text-ink-muted">
+        * Required fields. Message: up to {MESSAGE_MAX} characters.
+      </p>
       </div>
       <div className="flex flex-col items-stretch gap-4 md:items-start">
         <Button type="submit" size="lg" disabled={status === "sending"} className="w-full md:w-auto">
