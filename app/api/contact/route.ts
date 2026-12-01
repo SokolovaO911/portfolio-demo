@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   }
 
   // Пастка для ботів: людина це поле не бачить і не заповнює.
-  if (clean(payload.company)) {
+  if (clean(payload.ref_code)) {
     return NextResponse.json({ ok: true });
   }
 

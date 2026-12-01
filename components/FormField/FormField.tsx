@@ -1,13 +1,19 @@
 import { useId } from "react";
 import type { ComponentPropsWithoutRef } from "react";
 
-export type FormFieldProps = Omit<ComponentPropsWithoutRef<"input">, "id"> & {
+export type FormFieldProps = Omit<ComponentPropsWithoutRef<"input">, "id" | "required"> & {
+  /** Id поля. Потрібен, щоб на нього вказувало посилання зі зведення помилок. Якщо не задано, створюється автоматично. */
+  id?: string;
+  /** Позначає поле зірочкою в підписі. Атрибут `required` не ставиться: помилки показує наш код, а не браузер. */
+  required?: boolean;
   /** Підпис над полем. Обовʼязковий: поле без підпису недоступне для скрінрідера. */
   label: string;
   /** Стан помилки: межа і текст стають кольору danger. */
   error?: boolean;
   /** Текст помилки під полем. Показується, лише коли `error` увімкнено. */
   errorMessage?: string;
+  /** Підказка під полем. Показується, поки у полі немає помилки; при помилці її замінює текст помилки. */
+  hint?: string;
   /** Багаторядкове поле для довгого тексту. */
   multiline?: boolean;
   /** Кількість видимих рядків багаторядкового поля. */
@@ -28,6 +34,8 @@ const input =
  */
 export function FormField({
   label,
+  id: idProp,
+  hint,
   error = false,
   errorMessage,
   multiline = false,
@@ -38,13 +46,17 @@ export function FormField({
   "aria-describedby": describedBy,
   ...rest
 }: FormFieldProps) {
-  const id = useId();
+  const generatedId = useId();
+  const id = idProp ?? generatedId;
   const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
   const showMessage = error && Boolean(errorMessage);
+  const showHint = !showMessage && Boolean(hint);
 
   const describedByIds =
-    [describedBy, showMessage ? errorId : undefined].filter(Boolean).join(" ") ||
-    undefined;
+    [describedBy, showHint ? hintId : undefined, showMessage ? errorId : undefined]
+      .filter(Boolean)
+      .join(" ") || undefined;
 
   const borderStyle = error
     ? "border-danger bg-surface"
@@ -65,7 +77,6 @@ export function FormField({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedByIds}
           className={`${fieldClasses} resize-y`}
-          required={required}
           {...(rest as unknown as ComponentPropsWithoutRef<"textarea">)}
         />
       ) : (
@@ -75,7 +86,6 @@ export function FormField({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedByIds}
           className={fieldClasses}
-          required={required}
           {...rest}
         />
       )}
@@ -94,7 +104,15 @@ export function FormField({
             <path d="M8 4.5v4" />
             <path d="M8 11v.01" />
           </svg>
-          <span>{errorMessage}</span>
+          <span>
+            <span className="sr-only">Error: </span>
+            {errorMessage}
+          </span>
+        </span>
+      ) : null}
+      {showHint ? (
+        <span id={hintId} className="text-small text-ink-muted">
+          {hint}
         </span>
       ) : null}
     </div>
