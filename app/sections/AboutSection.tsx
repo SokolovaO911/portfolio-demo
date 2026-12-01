@@ -13,7 +13,7 @@ export function AboutSection() {
           src={decorHand}
           alt=""
           sizes="33vw"
-          className="absolute -left-1/12 top-0 w-5/16 -rotate-12"
+          className="absolute -left-1/24 top-0 w-5/16 -rotate-12"
         />
       </div>
       <div className="flex flex-col gap-6 tablet:flex-1">
