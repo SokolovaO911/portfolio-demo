@@ -17,18 +17,18 @@ const meta = {
   argTypes: {
     activeHref: {
       control: "select",
-      options: ["/projects", "/about", "/contacts", ""],
+      options: ["/#projects", "/#about", "/#contacts", ""],
       description: "Активний пункт (порожнє значення: жоден не активний)",
     },
     items: { control: false },
   },
   args: {
     items: [
-      { label: "Projects", href: "/projects" },
-      { label: "About Me", href: "/about" },
-      { label: "Contact", href: "/contacts" },
+      { label: "Projects", href: "/#projects" },
+      { label: "About Me", href: "/#about" },
+      { label: "Contact", href: "/#contacts" },
     ],
-    activeHref: "/projects",
+    activeHref: "/#projects",
   },
 } satisfies Meta<typeof Navigation>;
 

@@ -4,7 +4,7 @@
 
 ## Проєкт і стек
 
-Сайт-портфоліо UI/UX-дизайнерки: головна, проєкти (з сторінкою кейсу), About, Contacts, Get in touch. Темна тема, прямі кути, жовтий акцент.
+Сайт-портфоліо UI/UX-дизайнерки: одна головна сторінка з блоками (projects, about, contacts, get-in-touch; секції в `app/sections/`) і сторінки кейсів `/projects/<slug>`. Кнопки й меню ведуть на блоки через якорі (`/#about`); старі адреси `/about` та ін. перенаправлені в `next.config.ts`. Темна тема, прямі кути, жовтий акцент.
 
 - Next.js (App Router), TypeScript, Tailwind CSS v4.
 - Сторінки в `app/`, компоненти в `components/`, Storybook у `.storybook/` і `stories/`.

@@ -3,14 +3,12 @@ import contactPhoto from "@/assets/contact-photo.jpg";
 import decorSquiggle from "@/assets/decor-squiggle-horizontal.png";
 import { ContactForm } from "./ContactForm";
 
-export const metadata = { title: "Get in touch — Olha Sokolova" };
-
-export default function GetInTouchPage() {
+export function GetInTouchSection() {
   return (
-    <section className="grid gap-8 md:grid-cols-3 md:gap-x-8">
-      <h1 className="text-heading text-ink md:col-span-2 md:col-start-2 md:row-start-1">
+    <section id="get-in-touch" aria-labelledby="get-in-touch-title" className="grid gap-8 md:grid-cols-3 md:gap-x-8">
+      <h2 id="get-in-touch-title" className="text-heading text-ink md:col-span-2 md:col-start-2 md:row-start-1">
         Have a question or a project in mind?
-      </h1>
+      </h2>
       <div className="relative md:col-span-1 md:col-start-1 md:row-span-2 md:row-start-1">
         <Image
           src={decorSquiggle}

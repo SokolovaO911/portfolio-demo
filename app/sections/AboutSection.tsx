@@ -2,11 +2,9 @@ import Image from "next/image";
 import aboutPhoto from "@/assets/about-photo.jpg";
 import decorPaperclip from "@/assets/decor-paperclip.png";
 
-export const metadata = { title: "About — Olha Sokolova" };
-
-export default function AboutPage() {
+export function AboutSection() {
   return (
-    <section className="grid gap-8 md:block tablet:grid tablet:grid-cols-8 tablet:items-start tablet:gap-y-4">
+    <section id="about" aria-labelledby="about-title" className="grid gap-8 md:block tablet:grid tablet:grid-cols-8 tablet:items-start tablet:gap-y-4">
       <div className="relative order-last mt-8 md:float-right md:order-none md:col-span-3 md:col-start-6 md:mb-4 md:ml-6 md:mt-0 md:w-about-photo tablet:float-none tablet:row-span-2 tablet:row-start-3 tablet:mb-8 tablet:ml-0 tablet:w-auto tablet:self-center lg:row-span-1 lg:row-start-2 lg:mb-0 xl:row-start-1 xl:self-center">
         <Image
           src={decorPaperclip}
@@ -22,9 +20,9 @@ export default function AboutPage() {
         />
       </div>
       <div className="flex flex-col gap-6 md:contents xl:col-span-5 xl:flex xl:pr-section">
-        <h1 className="text-heading text-ink md:mb-6 tablet:col-span-8 tablet:mb-2 xl:col-auto">
+        <h2 id="about-title" className="text-heading text-ink md:mb-6 tablet:col-span-8 tablet:mb-2 xl:col-auto">
           Hi, I’m Olha, a junior UI/UX designer.
-        </h1>
+        </h2>
         <div className="flex flex-col gap-4 text-pretty text-body text-ink md:contents lg:col-span-5 lg:row-start-2 lg:flex xl:col-auto xl:row-auto">
           <p className="md:mb-4 tablet:col-span-5 tablet:mb-0 xl:col-auto">
             I work in Figma, Photoshop and Illustrator. I have one year of

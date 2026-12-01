@@ -5,6 +5,9 @@ import heroPhoto from "@/assets/hero-photo.jpg";
 import decorSquiggle from "@/assets/decor-squiggle.png";
 import decorHand from "@/assets/decor-hand.png";
 import { projects } from "./projects/data";
+import { AboutSection } from "./sections/AboutSection";
+import { ContactsSection } from "./sections/ContactsSection";
+import { GetInTouchSection } from "./sections/GetInTouchSection";
 
 export default function Home() {
   return (
@@ -43,10 +46,10 @@ export default function Home() {
             Helping people achieve their goals without unnecessary steps
           </p>
           <div className="grid gap-8 md:col-span-8 md:grid-cols-2 tablet:inline-grid tablet:auto-cols-fr tablet:grid-flow-col tablet:grid-cols-none tablet:gap-8 lg:gap-section tablet:self-start">
-            <Button href="/projects" size="lg" className="w-full">
+            <Button href="/#projects" size="lg" className="w-full">
               View projects
             </Button>
-            <Button href="/about" size="lg" variant="secondary" className="w-full">
+            <Button href="/#about" size="lg" variant="secondary" className="w-full">
               About me
             </Button>
           </div>
@@ -54,6 +57,7 @@ export default function Home() {
       </section>
 
       <section
+        id="projects"
         aria-labelledby="home-projects"
         className="relative flex flex-col gap-6 py-4 md:p-6"
       >
@@ -109,6 +113,9 @@ export default function Home() {
         </ul>
         </div>
       </section>
+      <AboutSection />
+      <ContactsSection />
+      <GetInTouchSection />
     </>
   );
 }

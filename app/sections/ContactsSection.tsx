@@ -2,18 +2,16 @@ import Image from "next/image";
 import { Button } from "@/components/Button/Button";
 import decorHand from "@/assets/decor-hand-contact.png";
 
-export const metadata = { title: "Contact — Olha Sokolova" };
-
 const linkStyle =
   "text-accent underline underline-offset-link hover:text-ink " +
   "focus-visible:outline-focus focus-visible:outline-accent";
 
-export default function ContactsPage() {
+export function ContactsSection() {
   return (
-    <div className="relative flex flex-col gap-section">
-    <section className="flex flex-col gap-section">
+    <section id="contacts" aria-labelledby="contacts-title" className="relative flex flex-col gap-section">
+    <div className="flex flex-col gap-section">
       <div className="flex flex-col gap-4">
-        <h1 className="text-heading text-accent">Let’s connect</h1>
+        <h2 id="contacts-title" className="text-heading text-accent">Let’s connect</h2>
         <p className="hyphens-auto text-justify text-body text-ink">
           I’m looking for a full-time job in UI/UX design in Freiburg and the
           surrounding area: remote, on-site or hybrid. I’d be glad to tell you
@@ -22,9 +20,9 @@ export default function ContactsPage() {
       </div>
 
       <section aria-labelledby="c-write" className="flex flex-col gap-4">
-        <h2 id="c-write" className="text-lead text-ink">
+        <h3 id="c-write" className="text-lead text-ink">
           Write to me
-        </h2>
+        </h3>
         <a
           href="mailto:okulevycholha@gmail.com"
           className={`text-body ${linkStyle}`}
@@ -34,9 +32,9 @@ export default function ContactsPage() {
       </section>
 
       <section aria-labelledby="c-other" className="flex flex-col gap-4">
-        <h2 id="c-other" className="text-lead text-ink">
+        <h3 id="c-other" className="text-lead text-ink">
           Other ways to reach me
-        </h2>
+        </h3>
         <ul className="flex flex-col gap-2 text-body text-ink">
           <li>
             LinkedIn:{" "}
@@ -64,9 +62,9 @@ export default function ContactsPage() {
       </section>
 
       <section aria-labelledby="c-resume" className="flex flex-col gap-4">
-        <h2 id="c-resume" className="text-lead text-ink">
+        <h3 id="c-resume" className="text-lead text-ink">
           Resume
-        </h2>
+        </h3>
         <div>
           <Button
             href="/Olha_Okulevych_Resume.pdf"
@@ -78,7 +76,7 @@ export default function ContactsPage() {
           </Button>
         </div>
       </section>
-    </section>
+    </div>
     <Image
       src={decorHand}
       alt=""
@@ -97,6 +95,6 @@ export default function ContactsPage() {
         className="absolute bottom-0 right-0 w-1/2 translate-x-1/8"
       />
     </div>
-    </div>
+    </section>
   );
 }
