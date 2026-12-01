@@ -29,7 +29,7 @@ export default function Home() {
           />
         </div>
         <div aria-hidden="true" className="hidden tablet:block tablet:w-hero-gap tablet:shrink-0" />
-        <div className="flex flex-col gap-8 md:contents tablet:flex tablet:flex-1 tablet:gap-6 lg:justify-between">
+        <div className="flex flex-col gap-8 md:contents tablet:flex tablet:flex-1 tablet:gap-6 lg:justify-between lg:py-8">
           <div className="flex flex-col gap-8 md:col-span-5 md:self-start md:pl-8 tablet:contents">
             <p className="text-lead text-ink">
               Olha Sokolova
