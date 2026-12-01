@@ -92,7 +92,7 @@ export default function Home() {
         </div>
         <div className="relative grid gap-6 md:mt-section md:grid-cols-2 md:justify-center md:gap-8 md:self-center">
           <Button href="/#get-in-touch" size="lg" surface="accent" className="w-full">
-            Get in touch
+            Write to me
           </Button>
           <Button href="/#about" size="lg" variant="secondary" surface="accent" className="w-full">
             About me

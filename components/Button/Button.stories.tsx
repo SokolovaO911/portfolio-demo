@@ -38,7 +38,7 @@ type Story = StoryObj<ButtonStoryProps>;
 export const Playground: Story = {};
 
 export const OnAccent: Story = {
-  args: { surface: "accent", children: "Get in touch" },
+  args: { surface: "accent", children: "Write to me" },
   decorators: [
     (Story) => (
       <div className="bg-accent p-6">

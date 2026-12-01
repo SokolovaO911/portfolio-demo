@@ -5,7 +5,7 @@ import * as ButtonStories from "./Button.stories";
 
 # Button
 
-Кнопка для головних дій на сайті: «Get in touch», «View projects», «Send message». Без `href` це `<button>`, з `href` це посилання Next.js, яке виглядає як кнопка.
+Кнопка для головних дій на сайті: «Write to me», «About me», «Send message». Без `href` це `<button>`, з `href` це посилання Next.js, яке виглядає як кнопка.
 
 <Canvas of={ButtonStories.Playground} />
 
@@ -51,7 +51,7 @@ import * as ButtonStories from "./Button.stories";
 ```tsx
 import { Button } from "@/components/Button/Button";
 
-<Button size="lg" href="/#get-in-touch">Get in touch</Button>
+<Button size="lg" href="/#get-in-touch">Write to me</Button>
 <Button variant="secondary" size="lg" href="/#about">About me</Button>
 <Button type="submit" disabled={!isValid} disabledReason="Fill in all fields to send your message.">
   Send message
