@@ -16,7 +16,7 @@ type CommonProps = {
   disabled?: boolean;
   /** Пояснення під вимкненою кнопкою: чому вона недоступна. */
   disabledReason?: string;
-  /** Фон, на якому лежить кнопка: на жовтому (accent) межа і текст темні. */
+  /** Фон, на якому лежить кнопка: на жовтому (accent) primary стає темною заливкою з жовтим текстом, secondary лишається з темною межею. */
   surface?: "canvas" | "accent";
   /** Додаткові класи для розміщення (ширина, відступи зовні). */
   className?: string;
@@ -48,7 +48,7 @@ const variants: Record<ButtonVariant, string> = {
 
 const accentSurface: Record<ButtonVariant, string> = {
   primary:
-    "bg-accent border-canvas text-canvas hover:bg-canvas hover:border-canvas hover:text-ink " +
+    "bg-canvas border-canvas text-accent hover:bg-accent hover:text-canvas " +
     "focus-visible:outline-canvas",
   secondary:
     "bg-transparent border-canvas text-canvas hover:bg-canvas hover:text-ink " +
