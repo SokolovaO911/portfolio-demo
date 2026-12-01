@@ -12,7 +12,7 @@ import { GetInTouchSection } from "./sections/GetInTouchSection";
 export default function Home() {
   return (
     <>
-      <section className="flex flex-col gap-8 md:grid md:grid-cols-8 md:gap-x-0 md:pb-section tablet:flex tablet:flex-row tablet:items-start tablet:gap-0">
+      <section className="flex flex-col gap-8 md:grid md:grid-cols-8 md:gap-x-0 md:pb-section tablet:flex tablet:flex-row tablet:items-start tablet:gap-0 lg:items-stretch">
         <div className="flex md:col-span-3 tablet:w-hero-photo tablet:shrink-0 tablet:self-center lg:self-start">
           <div aria-hidden="true" className="w-8 shrink-0 tablet:w-3/19">
             <Image
@@ -30,7 +30,7 @@ export default function Home() {
           />
         </div>
         <div aria-hidden="true" className="hidden tablet:block tablet:w-hero-gap tablet:shrink-0" />
-        <div className="flex flex-col gap-8 md:contents tablet:flex tablet:flex-1">
+        <div className="flex flex-col gap-8 md:contents tablet:flex tablet:flex-1 lg:justify-between">
           <div className="flex flex-col gap-8 md:col-span-5 md:self-start md:pl-8 tablet:contents">
             <p className="text-lead text-ink">
               Olha Sokolova
