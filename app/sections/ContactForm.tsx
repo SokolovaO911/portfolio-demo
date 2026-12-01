@@ -86,7 +86,7 @@ export function ContactForm() {
         <Button type="submit" size="lg" disabled={status === "sending"} className="w-full md:w-auto">
           Send message
         </Button>
-        <p className="text-small text-ink-muted">I usually reply within 1–2 working days.</p>
+        <p className="text-small text-ink">I usually reply within 1–2 working days.</p>
         <p
           role="status"
           aria-live="polite"
