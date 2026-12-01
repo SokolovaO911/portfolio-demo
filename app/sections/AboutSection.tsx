@@ -3,7 +3,7 @@ import decorHand from "@/assets/decor-hand.png";
 
 export function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative flex flex-col gap-6 tablet:flex-row tablet:gap-0">
+    <section id="about" aria-labelledby="about-title" className="relative mt-section flex flex-col gap-6 tablet:flex-row tablet:gap-0">
       <div aria-hidden="true" className="hidden tablet:block tablet:w-about-offset tablet:shrink-0" />
       <div
         aria-hidden="true"

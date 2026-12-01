@@ -85,15 +85,15 @@ export default function Home() {
           ))}
         </ul>
         </div>
+        <div className="relative grid gap-6 md:mt-section md:grid-cols-2 md:justify-center md:gap-8 md:self-center">
+          <Button href="/#get-in-touch" size="lg" surface="accent" className="w-full">
+            Get in touch
+          </Button>
+          <Button href="/#about" size="lg" variant="secondary" surface="accent" className="w-full">
+            About me
+          </Button>
+        </div>
       </section>
-      <div className="flex flex-col gap-6 md:flex-row md:gap-8">
-        <Button href="/#get-in-touch" size="lg" className="w-full md:w-auto">
-          Get in touch
-        </Button>
-        <Button href="/#about" size="lg" variant="secondary" className="w-full md:w-auto">
-          About me
-        </Button>
-      </div>
       <AboutSection />
       <ContactsSection />
       <GetInTouchSection />

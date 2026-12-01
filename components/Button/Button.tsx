@@ -16,6 +16,8 @@ type CommonProps = {
   disabled?: boolean;
   /** Пояснення під вимкненою кнопкою: чому вона недоступна. */
   disabledReason?: string;
+  /** Фон, на якому лежить кнопка: на жовтому (accent) межа і текст темні. */
+  surface?: "canvas" | "accent";
   /** Додаткові класи для розміщення (ширина, відступи зовні). */
   className?: string;
   children: ReactNode;
@@ -44,6 +46,15 @@ const variants: Record<ButtonVariant, string> = {
     "bg-transparent border-ink-muted text-ink hover:border-accent hover:text-accent",
 };
 
+const accentSurface: Record<ButtonVariant, string> = {
+  primary:
+    "bg-accent border-canvas text-canvas hover:bg-canvas hover:border-canvas hover:text-ink " +
+    "focus-visible:outline-canvas",
+  secondary:
+    "bg-transparent border-canvas text-canvas hover:bg-canvas hover:text-ink " +
+    "focus-visible:outline-canvas",
+};
+
 const disabledStyles: Record<ButtonVariant, string> = {
   primary: "bg-surface border-surface text-ink-muted cursor-not-allowed",
   secondary: "bg-transparent border-line text-ink-muted cursor-not-allowed",
@@ -63,6 +74,7 @@ const sizes: Record<ButtonSize, string> = {
 export function Button({
   variant = "primary",
   size = "md",
+  surface = "canvas",
   disabled = false,
   disabledReason,
   className = "",
@@ -75,7 +87,11 @@ export function Button({
   const classes = [
     base,
     sizes[size],
-    disabled ? disabledStyles[variant] : variants[variant],
+    disabled
+      ? disabledStyles[variant]
+      : surface === "accent"
+        ? accentSurface[variant]
+        : variants[variant],
     className,
   ]
     .filter(Boolean)

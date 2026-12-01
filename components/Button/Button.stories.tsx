@@ -18,6 +18,7 @@ const meta: Meta<ButtonStoryProps> = {
   argTypes: {
     variant: { control: "select", options: ["primary", "secondary"] },
     size: { control: "select", options: ["md", "lg"] },
+    surface: { control: "select", options: ["canvas", "accent"] },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
     children: { control: "text" },
@@ -35,3 +36,14 @@ export default meta;
 type Story = StoryObj<ButtonStoryProps>;
 
 export const Playground: Story = {};
+
+export const OnAccent: Story = {
+  args: { surface: "accent", children: "Get in touch" },
+  decorators: [
+    (Story) => (
+      <div className="bg-accent p-6">
+        <Story />
+      </div>
+    ),
+  ],
+};
