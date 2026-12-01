@@ -1,6 +1,19 @@
+import Image from "next/image";
+import decorHand from "@/assets/decor-hand.png";
+
 export function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-title" className="flex flex-col gap-6">
+    <section id="about" aria-labelledby="about-title" className="flex flex-col gap-6 tablet:flex-row tablet:gap-0">
+      <div aria-hidden="true" className="relative hidden tablet:block tablet:w-hero-photo tablet:shrink-0">
+        <Image
+          src={decorHand}
+          alt=""
+          sizes="30vw"
+          className="pointer-events-none absolute left-0 top-0 w-full -rotate-12"
+        />
+      </div>
+      <div aria-hidden="true" className="hidden tablet:block tablet:w-hero-gap tablet:shrink-0" />
+      <div className="flex flex-col gap-6 tablet:flex-1">
       <h2 id="about-title" className="text-heading text-ink">
         Hi, I’m Olha, a junior UI/UX designer.
       </h2>
@@ -32,6 +45,7 @@ export function AboutSection() {
           I’m now looking for a full-time job in UI/UX design in Freiburg and
           the surrounding area: remote, on-site or hybrid.
         </p>
+      </div>
       </div>
     </section>
   );
