@@ -42,7 +42,7 @@ export default function Home() {
             </h1>
           </div>
           <p className="text-lead text-ink md:col-span-8">
-            For non-profits and animal-welfare projects: helping people achieve their goals without unnecessary steps
+            For non-profits, animal welfare organizations, and socially responsible businesses — creating intuitive digital experiences that turn intentions into action.
           </p>
           <div className="grid gap-8 md:col-span-8 md:grid-cols-2 tablet:inline-grid tablet:auto-cols-fr tablet:grid-flow-col tablet:grid-cols-none tablet:gap-8 lg:gap-section tablet:self-start">
             <Button href="/#get-in-touch" size="lg" className="w-full">
