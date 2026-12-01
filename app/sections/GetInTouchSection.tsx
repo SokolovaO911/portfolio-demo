@@ -1,6 +1,6 @@
 import Image from "next/image";
-import contactPhoto from "@/assets/contact-photo.jpg";
-import decorSquiggle from "@/assets/decor-squiggle-horizontal.png";
+import aboutPhoto from "@/assets/about-photo.jpg";
+import decorPaperclip from "@/assets/decor-paperclip.png";
 import { ContactForm } from "./ContactForm";
 
 export function GetInTouchSection() {
@@ -11,16 +11,16 @@ export function GetInTouchSection() {
       </h2>
       <div className="relative md:col-span-1 md:col-start-1 md:row-span-2 md:row-start-1">
         <Image
-          src={decorSquiggle}
+          src={decorPaperclip}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -top-6 left-0 z-10 h-8 w-full object-fill"
+          className="pointer-events-none absolute -top-6 left-3/4 z-10 w-1/5"
         />
         <Image
-          src={contactPhoto}
-          alt="Portrait of Olha Sokolova with a mountain landscape behind her"
+          src={aboutPhoto}
+          alt="Portrait of Olha Sokolova with the Eiffel Tower behind her"
           sizes="(min-width: 48em) 33vw, 100vw"
-          className="aspect-portrait w-full object-cover md:h-full md:aspect-auto"
+          className="aspect-portrait w-full origin-top rotate-2 object-cover md:h-full md:aspect-auto"
         />
       </div>
       <div className="md:col-span-2 md:col-start-2 md:row-start-2">
