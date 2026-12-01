@@ -71,7 +71,7 @@ export const projects: Project[] = [
     cover: coverRedesign,
     coverAlt: "SpassImTeam logo",
     cardMeta: "Redesign · 2 weeks",
-    cardTitle: "Spassim Team: redesigning a website for adventure games",
+    cardTitle: "SpassImTeam: redesigning a website for adventure games",
     caseImage: caseRedesign,
     caseImageAlt:
       "Website redesign case study: research, prototype, moodboard, web design and UI kit",
