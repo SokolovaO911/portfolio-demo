@@ -82,17 +82,6 @@ export default function Home() {
         >
           <div className="absolute inset-0 bg-accent" />
         </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-1/2 z-10 hidden w-screen -translate-x-1/2 md:block tablet:hidden"
-        >
-          <Image
-            src={decorHand}
-            alt=""
-            sizes="33vw"
-            className="absolute left-0 top-1/2 w-1/5 -translate-y-1/2"
-          />
-        </div>
         <div className="relative -mt-4 md:left-1/2 md:mt-0 md:flex md:w-screen md:-translate-x-1/2">
         <div aria-hidden="true" className="hidden w-cards-offset shrink-0 md:block" />
         <ul className="grid gap-6 md:w-cards md:grid-cols-3">

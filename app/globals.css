@@ -69,7 +69,7 @@
   --container-hero-photo: calc(19 / 60 * 100%); /* колонка фото героя: 19/60 ширини */
   --container-hero-gap: calc(1 / 15 * 100%); /* розпірка між фото й текстом героя */
   --container-cards: 75%; /* ряд карток проєктів на головній */
-  --container-cards-offset: 20%; /* відступ зліва від ряду карток */
+  --container-cards-offset: 12.5%; /* відступ з боків ряду карток: ряд по центру */
   --container-about-photo: calc(100% / 3); /* фото на сторінці About на планшеті */
   --container-about-offset: 20%; /* відступ зліва від тексту блока About на планшеті й десктопі */
   --container-menu: 50%; /* кнопка Menu у шапці на телефоні */
