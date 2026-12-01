@@ -3,8 +3,8 @@ import { Button } from "@/components/Button/Button";
 import { Navigation } from "@/components/Navigation/Navigation";
 
 const items = [
-  { label: "Projects", href: "/#projects" },
   { label: "About Me", href: "/#about" },
+  { label: "Projects", href: "/#projects" },
   { label: "Contact", href: "/#contacts" },
 ];
 

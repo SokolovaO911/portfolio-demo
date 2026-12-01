@@ -14,12 +14,14 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className="motion-safe:scroll-smooth">
-      <body className="overflow-x-clip">
-        <SiteHeader />
-        <main className="mx-auto flex w-full max-w-content flex-col gap-section px-8 pb-section pt-8 md:px-6">
-          {children}
-        </main>
-        <SiteFooter />
+      <body>
+        <div className="overflow-x-clip">
+          <SiteHeader />
+          <main className="mx-auto flex w-full max-w-content flex-col gap-section px-8 pb-section pt-8 md:px-6">
+            {children}
+          </main>
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );
