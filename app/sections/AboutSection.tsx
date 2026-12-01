@@ -3,13 +3,17 @@ import decorHand from "@/assets/decor-hand.png";
 
 export function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-title" className="flex flex-col gap-6 tablet:flex-row tablet:gap-0">
-      <div aria-hidden="true" className="relative hidden tablet:block tablet:w-hero-photo tablet:shrink-0">
+    <section id="about" aria-labelledby="about-title" className="relative flex flex-col gap-6 tablet:flex-row tablet:gap-0">
+      <div aria-hidden="true" className="hidden tablet:block tablet:w-hero-photo tablet:shrink-0" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-screen -translate-x-1/2 tablet:block"
+      >
         <Image
           src={decorHand}
           alt=""
-          sizes="30vw"
-          className="pointer-events-none absolute left-0 top-0 w-full -rotate-12"
+          sizes="33vw"
+          className="absolute -left-8 top-0 w-5/16 -rotate-12"
         />
       </div>
       <div aria-hidden="true" className="hidden tablet:block tablet:w-hero-gap tablet:shrink-0" />
@@ -17,7 +21,7 @@ export function AboutSection() {
       <h2 id="about-title" className="text-heading text-ink">
         Hi, I’m Olha, a junior UI/UX designer.
       </h2>
-      <div className="flex flex-col gap-4 text-pretty text-body text-ink">
+      <div className="flex flex-col gap-4 hyphens-auto text-justify text-body text-ink">
         <p>
           I work in Figma, Photoshop and Illustrator. I have one year of
           experience from my studies in UI/UX and graphic design.
