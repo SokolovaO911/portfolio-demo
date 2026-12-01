@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import cover from "@/assets/work-cover-example.jpg";
+import logoCover from "@/assets/cover-mindfullmood.jpg";
 import { WorkCard } from "./WorkCard";
 
 const meta = {
@@ -40,6 +41,18 @@ const meta = {
       options: ["canvas", "accent"],
       description: "Фон, на якому лежить картка",
     },
+    preview: { control: false },
+    previewAlt: { control: "text", description: "Опис превʼю для скрінрідера" },
+    previewZoom: {
+      control: "select",
+      options: [undefined, "top", "bottom"],
+      description: "Збільшення превʼю від верхнього краю (ховає низ) або нижнього (ховає верх)",
+    },
+    tags: { control: "text", description: "Рядок навичок під описом" },
+    linkLabel: {
+      control: "text",
+      description: "Підпис посилання під описом; стрілка біля опису тоді не показується",
+    },
   },
   args: {
     title: "Website Redesign",
@@ -58,3 +71,21 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** Картка як на головній: логотип стирається курсором, під ним превʼю; опис, навички і посилання. */
+export const WithPreview: Story = {
+  args: {
+    title: "MindfullMood",
+    image: logoCover,
+    imageAlt: "MindfullMood logo",
+    preview: cover,
+    previewAlt: "MindfullMood case study preview",
+    previewZoom: undefined,
+    surface: "accent",
+    meta: "Responsive website · 2 months",
+    description:
+      "A self-care platform for wellbeing through mindfulness, meditation, and journaling.",
+    tags: "UX Research · UI Kit · Responsive Design",
+    linkLabel: "View case study",
+  },
+};

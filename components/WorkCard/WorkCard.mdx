@@ -5,11 +5,17 @@ import * as WorkCardStories from "./WorkCard.stories";
 
 # WorkCard
 
-Клікабельна картка роботи: обкладинка, назва і короткий опис. Уся картка є одним посиланням на сторінку кейсу. Три такі картки стоять на головній (на жовтій підложці) і на сторінці проєктів. В кінці опису стоїть стрілка → як підказка, що картка відкривається.
+Клікабельна картка роботи: обкладинка, назва, короткий опис і за потреби превʼю, навички та підпис посилання. Уся картка є одним посиланням на сторінку кейсу. Три такі картки стоять на головній (на жовтій підложці) і на сторінці проєктів. В кінці опису стоїть стрілка → як підказка, що картка відкривається.
 
 <Canvas of={WorkCardStories.Playground} />
 
 <Controls of={WorkCardStories.Playground} />
+
+### З превʼю (як на головній)
+
+Наведи курсор на картку й веди по обкладинці: логотип стирається, як гумкою, і під ним проявляється превʼю. Стерте не повертається, поки не оновити сторінку.
+
+<Canvas of={WorkCardStories.WithPreview} />
 
 ## Параметри
 
@@ -23,6 +29,11 @@ import * as WorkCardStories from "./WorkCard.stories";
 | `imagePosition` | `center`, `top`: яку частину обкладинки лишати, коли її обрізає рамка 16:9 | `center` |
 | `showTitle` | `true`, `false`: показувати назву текстом. Вимкни, коли назва вже є на обкладинці (логотип): для скрінрідера вона лишається прихованим текстом | `true` |
 | `meta` | рядок над описом: тип і термін, наприклад «Mobile app · 1 month». Пишеться капсом (`text-caption`) | немає |
+| `preview` | превʼю роботи (зображення з `assets`). З ним обкладинка стає «верхнім шаром», який стирається курсором | немає |
+| `previewAlt` | опис превʼю для скрінрідера | порожньо |
+| `previewZoom` | `top`, `bottom`: збільшити превʼю на 10% від верхнього краю (ховає низ) або від нижнього (ховає верх) | немає |
+| `tags` | рядок навичок під описом, наприклад «User Research · UI Design». Дрібніший текст `text-note` | немає |
+| `linkLabel` | підпис посилання під описом, наприклад «View case study». Напівжирний, з стрілкою → і притиснутий до низу картки, щоб посилання в ряду стояли на одній лінії. Коли задано, стрілка біля опису не показується | немає |
 | `surface` | `canvas`, `accent`: на якому фоні лежить картка. Від цього залежить колір контуру фокуса | `canvas` |
 | `className` | додаткові класи для розміщення | порожньо |
 
@@ -32,12 +43,13 @@ import * as WorkCardStories from "./WorkCard.stories";
 - Hover: заливка стає `canvas`, текст `ink` (17,8:1), межа `accent` лишається. На жовтій підложці картка в стані default зливається з нею, і її видно лише при наведенні.
 - Focus клавішею Tab: контур `outline-focus`. На фоні `canvas` він `accent` (14,3:1), на фоні `accent` (`surface="accent"`) він `canvas` (14,3:1): жовтий контур на жовтому не видно.
 - Обкладинка завжди має пропорцію `aspect-cover` (16:9), зайве обрізається по краях.
+- Ефект «гумка» (`preview`): обкладинка малюється на canvas, курсор стирає її. На пристроях без наведення (`hover: none`), за `prefers-reduced-motion` і без JavaScript одразу видно превʼю. Клавіатурний фокус Tab стирає обкладинку повністю.
 
 ## Токени
 
 - Кольори: `accent`, `canvas`, `ink`.
 - Стрілка → в кінці опису прихована від скрінрідерів (`aria-hidden`).
-- Текст: `text-lead` (назва), `text-caption` капсом (`meta`), `text-small` (опис).
+- Текст: `text-lead` (назва), `text-caption` капсом (`meta`), `text-small` (опис), а з `linkLabel` опис і підпис посилання `text-body`, навички `text-note`.
 - Радіус: `rounded-card` (кути прямі).
 - Пропорція: `aspect-cover`.
 - Відступи: `p-4` навколо вмісту, `gap-4` між обкладинкою і текстом, `gap-2` між назвою й описом.
@@ -53,6 +65,7 @@ import * as WorkCardStories from "./WorkCard.stories";
 
 ```tsx
 import cover from "@/assets/fosterlink-cover.jpg";
+import casePreview from "@/assets/case-fosterlink.jpg";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
 
 <WorkCard
@@ -64,5 +77,9 @@ import { WorkCard } from "@/components/WorkCard/WorkCard";
   showTitle={false}
   meta="Mobile app · 1 month"
   surface="accent"
+  preview={casePreview}
+  previewAlt="FosterLink case study"
+  tags="User Research · User Flows · UI Design"
+  linkLabel="View case study"
 />
 ```
