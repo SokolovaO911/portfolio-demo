@@ -37,7 +37,6 @@ export function EraseReveal({ front, back, backAlt }: EraseRevealProps) {
     const logo = new window.Image();
     logo.src = front.src;
     let ready = false;
-    let frame = 0;
     let last: { x: number; y: number } | null = null;
 
     const drawFront = (alpha = 1) => {
@@ -71,12 +70,10 @@ export function EraseReveal({ front, back, backAlt }: EraseRevealProps) {
     };
 
     const onEnter = (event: PointerEvent) => {
-      cancelAnimationFrame(frame);
       last = point(event);
     };
 
     const onMove = (event: PointerEvent) => {
-      cancelAnimationFrame(frame);
       const p = point(event);
       const from = last ?? p;
       ctx.save();
@@ -93,7 +90,6 @@ export function EraseReveal({ front, back, backAlt }: EraseRevealProps) {
     };
 
     const onFocus = () => {
-      cancelAnimationFrame(frame);
       ctx.clearRect(0, 0, el.width, el.height);
     };
 
@@ -111,7 +107,6 @@ export function EraseReveal({ front, back, backAlt }: EraseRevealProps) {
     card.addEventListener("focus", onFocus);
     
     return () => {
-      cancelAnimationFrame(frame);
       observer.disconnect();
       card.removeEventListener("pointerenter", onEnter as EventListener);
       card.removeEventListener("pointermove", onMove as EventListener);
