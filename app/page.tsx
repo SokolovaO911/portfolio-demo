@@ -50,22 +50,22 @@ export default function Home() {
       <section
         id="projects"
         aria-labelledby="home-projects"
-        className="relative flex flex-col gap-6 py-4 md:p-6"
+        className="relative flex flex-col gap-6 py-section md:px-6"
       >
         <h2 id="home-projects" className="sr-only">
           Projects
         </h2>
         <div
           aria-hidden="true"
-          className="absolute -bottom-section left-1/2 top-0 w-screen -translate-x-1/2 bg-accent md:hidden"
+          className="absolute bottom-0 left-1/2 top-0 w-screen -translate-x-1/2 bg-accent md:hidden"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-section left-1/2 top-0 hidden w-screen -translate-x-1/2 md:block"
+          className="pointer-events-none absolute bottom-0 left-1/2 top-0 hidden w-screen -translate-x-1/2 md:block"
         >
           <div className="absolute inset-0 bg-accent" />
         </div>
-        <div className="relative -mt-4 md:left-1/2 md:mt-0 md:flex md:w-screen md:-translate-x-1/2">
+        <div className="relative md:left-1/2 md:flex md:w-screen md:-translate-x-1/2">
         <div aria-hidden="true" className="hidden w-cards-offset shrink-0 md:block" />
         <ul className="grid gap-6 md:w-cards md:grid-cols-3">
           {projects.map((project) => (
