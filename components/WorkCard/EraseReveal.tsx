@@ -15,12 +15,11 @@ type EraseRevealProps = {
 
 /** Товщина «гумки» як частка ширини зображення. */
 const BRUSH = 0.3;
-/** Кількість кадрів, за які логотип повертається після виходу курсора. */
-const RESTORE_FRAMES = 30;
 
 /**
  * Обкладинка-логотип, яку курсор стирає, як гумка, і під нею проявляється превʼю.
  * Без JS, на touch-пристроях і за prefers-reduced-motion одразу видно превʼю.
+ * Стерте лишається стертим: логотип не повертається, поки не перезавантажити сторінку.
  * Клавіатурний фокус на картці стирає логотип повністю.
  */
 export function EraseReveal({ front, back, backAlt }: EraseRevealProps) {
@@ -67,16 +66,8 @@ export function EraseReveal({ front, back, backAlt }: EraseRevealProps) {
       return { x: (event.clientX - rect.left) * k, y: (event.clientY - rect.top) * k };
     };
 
-    const restore = () => {
-      cancelAnimationFrame(frame);
+    const onLeave = () => {
       last = null;
-      let n = 0;
-      const step = () => {
-        n += 1;
-        drawFront(n >= RESTORE_FRAMES ? 1 : 0.12);
-        if (n < RESTORE_FRAMES) frame = requestAnimationFrame(step);
-      };
-      frame = requestAnimationFrame(step);
     };
 
     const onEnter = (event: PointerEvent) => {
@@ -116,18 +107,16 @@ export function EraseReveal({ front, back, backAlt }: EraseRevealProps) {
     const card = el.closest("a") ?? wrap;
     card.addEventListener("pointerenter", onEnter as EventListener);
     card.addEventListener("pointermove", onMove as EventListener);
-    card.addEventListener("pointerleave", restore);
+    card.addEventListener("pointerleave", onLeave);
     card.addEventListener("focus", onFocus);
-    card.addEventListener("blur", restore);
-
+    
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       card.removeEventListener("pointerenter", onEnter as EventListener);
       card.removeEventListener("pointermove", onMove as EventListener);
-      card.removeEventListener("pointerleave", restore);
+      card.removeEventListener("pointerleave", onLeave);
       card.removeEventListener("focus", onFocus);
-      card.removeEventListener("blur", restore);
     };
   }, [front.src]);
 
