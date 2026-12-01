@@ -42,7 +42,7 @@ export default function Home() {
             </h1>
           </div>
           <p className="text-lead text-ink md:col-span-8">
-            For non-profits and socially responsible businesses — creating intuitive digital experiences that turn intentions into action.
+            I design apps for non-profits and socially responsible businesses. Fewer steps between the wish to help and a real action.
           </p>
         </div>
       </section>
