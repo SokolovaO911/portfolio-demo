@@ -20,6 +20,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "bad-request" }, { status: 400 });
   }
 
+  // Пастка для ботів: людина це поле не бачить і не заповнює.
+  if (clean(payload.company)) {
+    return NextResponse.json({ ok: true });
+  }
+
   const name = clean(payload.name);
   const email = clean(payload.email);
   const message = clean(payload.message);

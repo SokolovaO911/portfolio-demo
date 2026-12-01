@@ -10,7 +10,7 @@ const items = [
 
 export function SiteHeader() {
   return (
-    <header className="mx-auto flex w-full max-w-content flex-wrap items-center justify-between gap-6 px-8 pt-6 md:px-6 md:pt-8 lg:grid lg:grid-cols-4 lg:gap-0">
+    <header id="nav" className="mx-auto flex w-full max-w-content flex-wrap items-center justify-between gap-6 px-8 pt-6 md:px-6 md:pt-8 lg:grid lg:grid-cols-4 lg:gap-0">
       <Link
         href="/"
         aria-label="Olha Sokolova, home"

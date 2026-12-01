@@ -31,12 +31,14 @@ export function ContactForm() {
       return;
     }
 
+    const company = String(data.get("company") ?? "");
+
     setStatus("sending");
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, company }),
       });
       if (response.status === 400) {
         const body = await response.json().catch(() => null);
@@ -66,6 +68,12 @@ export function ContactForm() {
           </ul>
         </div>
       ) : null}
+      <div aria-hidden="true" className="sr-only">
+        <label>
+          Company
+          <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <FormField
         label="Your name"
         name="name"

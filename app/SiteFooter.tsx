@@ -6,7 +6,7 @@ const linkStyle =
 
 export function SiteFooter() {
   return (
-    <footer className="bg-canvas text-ink">
+    <footer id="footer" className="bg-canvas text-ink">
       <div className="mx-auto flex w-full max-w-content flex-col gap-section px-8 py-8 md:px-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <Link
