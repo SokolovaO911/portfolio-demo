@@ -13,7 +13,7 @@ export function AboutSection() {
           src={decorHand}
           alt=""
           sizes="33vw"
-          className="absolute -left-1/24 top-0 w-5/16 -rotate-12"
+          className="absolute -left-1/24 top-0 w-5/16 -translate-y-1/4 -rotate-12"
         />
       </div>
       <Image
@@ -21,7 +21,7 @@ export function AboutSection() {
         alt=""
         aria-hidden="true"
         sizes="50vw"
-        className="pointer-events-none -mr-8 ml-auto w-1/2 -scale-x-100 tablet:hidden"
+        className="pointer-events-none -mr-8 ml-auto w-2/3 -scale-x-100 md:-mt-6 md:w-1/3 tablet:hidden"
       />
       <div className="flex flex-col gap-6 tablet:flex-1">
       <h2 id="about-title" className="text-heading text-ink">
