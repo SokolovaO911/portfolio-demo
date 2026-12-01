@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <section className="flex flex-col gap-8 md:grid md:grid-cols-8 md:gap-x-0 md:pb-section tablet:flex tablet:flex-row tablet:items-start tablet:gap-0 lg:items-stretch">
-        <div className="flex md:col-span-3 tablet:w-hero-photo tablet:shrink-0 tablet:self-center lg:self-stretch">
+        <div className="flex md:col-span-3 tablet:w-hero-photo tablet:shrink-0 tablet:self-center lg:self-start">
           <div aria-hidden="true" className="w-8 shrink-0 tablet:w-3/19">
             <Image
               src={decorSquiggle}
@@ -25,7 +25,7 @@ export default function Home() {
             alt="Portrait of Olha Sokolova"
             priority
             sizes="(min-width: 48em) 27vw, 100vw"
-            className="aspect-portrait w-full min-w-0 flex-1 object-cover md:w-auto lg:aspect-auto lg:h-0 lg:min-h-full"
+            className="aspect-portrait w-full min-w-0 flex-1 object-cover md:w-auto"
           />
         </div>
         <div aria-hidden="true" className="hidden tablet:block tablet:w-hero-gap tablet:shrink-0" />
@@ -44,18 +44,9 @@ export default function Home() {
           <p className="text-lead text-ink md:col-span-8">
             For non-profits and socially responsible businesses — creating intuitive digital experiences that turn intentions into action.
           </p>
-          <div className="grid gap-8 md:col-span-8 md:grid-cols-2 tablet:inline-grid tablet:auto-cols-fr tablet:grid-flow-col tablet:grid-cols-none tablet:gap-8 lg:gap-section tablet:self-start">
-            <Button href="/#get-in-touch" size="lg" className="w-full">
-              Get in touch
-            </Button>
-            <Button href="/#projects" size="lg" variant="secondary" className="w-full">
-              View projects
-            </Button>
-          </div>
         </div>
       </section>
 
-      <AboutSection />
       <section
         id="projects"
         aria-labelledby="home-projects"
@@ -95,6 +86,15 @@ export default function Home() {
         </ul>
         </div>
       </section>
+      <div className="flex flex-col gap-6 md:flex-row md:gap-8">
+        <Button href="/#get-in-touch" size="lg" className="w-full md:w-auto">
+          Get in touch
+        </Button>
+        <Button href="/#about" size="lg" variant="secondary" className="w-full md:w-auto">
+          About me
+        </Button>
+      </div>
+      <AboutSection />
       <ContactsSection />
       <GetInTouchSection />
     </>
