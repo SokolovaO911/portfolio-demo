@@ -3,7 +3,6 @@ import { Button } from "@/components/Button/Button";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
 import heroPhoto from "@/assets/hero-photo.jpg";
 import decorSquiggle from "@/assets/decor-squiggle.png";
-import decorHand from "@/assets/decor-hand.png";
 import { projects } from "./projects/data";
 import { AboutSection } from "./sections/AboutSection";
 import { ContactsSection } from "./sections/ContactsSection";
@@ -68,13 +67,6 @@ export default function Home() {
         <div
           aria-hidden="true"
           className="absolute -bottom-section left-1/2 top-0 w-screen -translate-x-1/2 bg-accent md:hidden"
-        />
-        <Image
-          src={decorHand}
-          alt=""
-          aria-hidden="true"
-          sizes="50vw"
-          className="pointer-events-none relative z-10 -mr-8 -mt-section ml-auto w-1/2 -scale-x-100 md:hidden"
         />
         <div
           aria-hidden="true"
