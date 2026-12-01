@@ -57,7 +57,7 @@ export const projects: Project[] = [
     cover: coverMindfullmood,
     coverAlt: "MindfullMood logo",
     cardMeta: "Responsive website · 2 months",
-    cardDescription: "A self-care platform supporting emotional wellbeing through mindfulness, meditation, and journaling.",
+    cardDescription: "A self-care platform for wellbeing through mindfulness, meditation, and journaling.",
     cardTags: "UX Research · UI Kit · Responsive Design",
     caseImage: caseMindfullmood,
     caseImageAlt:

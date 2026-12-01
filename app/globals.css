@@ -48,6 +48,10 @@
   --text-small--letter-spacing: 0em;
   --text-small--font-weight: 400;
 
+  --text-note: 0.9375rem; /* 15 px, додаткові дані на картці: навички */
+  --text-note--line-height: 1.4;
+  --text-note--font-weight: 400;
+
   --text-caption: 0.875rem; /* 14 px, мітки великими літерами */
   --text-caption--line-height: 1.35;
   --text-caption--letter-spacing: 0.02em;

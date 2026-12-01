@@ -79,7 +79,7 @@ export function WorkCard({
           className={`aspect-cover w-full object-cover ${imagePosition === "top" ? "object-top" : "object-center"}`}
         />
       )}
-      <span className="flex flex-col gap-2">
+      <span className="flex flex-1 flex-col gap-2">
         <span className={showTitle ? "block text-lead" : "sr-only"}>{title}</span>
         {meta ? (
           <span className="block text-caption uppercase">{meta}</span>
@@ -87,8 +87,8 @@ export function WorkCard({
         {linkLabel ? (
           <>
             <span className="block text-body">{description}</span>
-            {tags ? <span className="block text-small">{tags}</span> : null}
-            <span className="block text-body">
+            {tags ? <span className="block text-note">{tags}</span> : null}
+            <span className="mt-auto block pt-2 text-body font-semibold">
               {linkLabel} <span aria-hidden="true">→</span>
             </span>
           </>
