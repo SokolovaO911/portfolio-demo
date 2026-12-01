@@ -20,7 +20,7 @@ export function SiteHeader() {
       </Link>
       <Navigation items={items} className="w-menu md:w-auto md:flex-1 md:pl-6 md:pr-6 lg:col-span-2 lg:pl-0 lg:pr-section" />
       <div className="w-full shrink-0 md:w-auto">
-        <Button href="/#get-in-touch" size="lg" className="w-full">
+        <Button href="/#get-in-touch" size="lg" variant="secondary" className="w-full">
           Get in touch
         </Button>
       </div>
