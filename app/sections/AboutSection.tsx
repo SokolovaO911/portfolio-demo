@@ -13,7 +13,7 @@ export function AboutSection() {
           src={decorHand}
           alt=""
           sizes="33vw"
-          className="absolute -left-8 top-0 w-5/16 -rotate-12"
+          className="absolute -left-1/12 top-0 w-3/8 -rotate-12"
         />
       </div>
       <div aria-hidden="true" className="hidden tablet:block tablet:w-hero-gap tablet:shrink-0" />
