@@ -4,7 +4,7 @@ import decorHand from "@/assets/decor-hand.png";
 export function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative flex flex-col gap-6 tablet:flex-row tablet:gap-0">
-      <div aria-hidden="true" className="hidden tablet:block tablet:w-hero-photo tablet:shrink-0" />
+      <div aria-hidden="true" className="hidden tablet:block tablet:w-about-offset tablet:shrink-0" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-screen -translate-x-1/2 tablet:block"
@@ -13,10 +13,9 @@ export function AboutSection() {
           src={decorHand}
           alt=""
           sizes="33vw"
-          className="absolute -left-1/12 top-0 w-3/8 -rotate-12"
+          className="absolute -left-1/12 top-0 w-5/16 -rotate-12"
         />
       </div>
-      <div aria-hidden="true" className="hidden tablet:block tablet:w-hero-gap tablet:shrink-0" />
       <div className="flex flex-col gap-6 tablet:flex-1">
       <h2 id="about-title" className="text-heading text-ink">
         Hi, I’m Olha, a junior UI/UX designer.

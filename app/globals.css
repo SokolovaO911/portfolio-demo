@@ -71,6 +71,7 @@
   --container-cards: 75%; /* ряд карток проєктів на головній */
   --container-cards-offset: 20%; /* відступ зліва від ряду карток */
   --container-about-photo: calc(100% / 3); /* фото на сторінці About на планшеті */
+  --container-about-offset: 20%; /* відступ зліва від тексту блока About на планшеті й десктопі */
   --container-menu: 50%; /* кнопка Menu у шапці на телефоні */
   --spacing-section: 3.5rem; /* відстань між великими секціями: 56 px */
 
