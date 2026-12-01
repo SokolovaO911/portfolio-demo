@@ -16,6 +16,8 @@ export type Project = {
   /** Збільшення превʼю від верхнього або нижнього краю: ховає зайве зверху чи знизу. */
   previewZoom?: "top" | "bottom";
   cardMeta: string;
+  /** Назва на картці: що зроблено і для кого, а не лише назва продукту. */
+  cardTitle: string;
   caseImage: StaticImageData;
   caseImageAlt: string;
   type: string;
@@ -33,6 +35,7 @@ export const projects: Project[] = [
     cover: coverFosterlink,
     coverAlt: "FosterLink logo",
     cardMeta: "Mobile app · 1 month",
+    cardTitle: "FosterLink: designing a mobile app for animal foster care",
     coverPosition: "top",
     previewZoom: "top",
     caseImage: caseFosterlink,
@@ -51,6 +54,7 @@ export const projects: Project[] = [
     cover: coverMindfullmood,
     coverAlt: "MindfullMood logo",
     cardMeta: "Responsive website · 2 months",
+    cardTitle: "MindfullMood: designing a self-care platform for emotional wellbeing",
     caseImage: caseMindfullmood,
     caseImageAlt:
       "MindfullMood case study: research, personas, journey map, wireframes and screens",
@@ -67,6 +71,7 @@ export const projects: Project[] = [
     cover: coverRedesign,
     coverAlt: "SpassImTeam logo",
     cardMeta: "Redesign · 2 weeks",
+    cardTitle: "Spassim Team: redesigning a website for adventure games",
     caseImage: caseRedesign,
     caseImageAlt:
       "Website redesign case study: research, prototype, moodboard, web design and UI kit",

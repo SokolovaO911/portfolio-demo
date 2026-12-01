@@ -72,7 +72,8 @@ export default function Home() {
             <li key={project.slug} className="flex">
               <WorkCard
                 className="w-full"
-                title={project.title}
+                title={project.cardTitle}
+                meta={project.cardMeta}
                 description={project.summary}
                 image={project.cover}
                 imageAlt={project.coverAlt}
@@ -81,7 +82,6 @@ export default function Home() {
                 previewAlt={project.caseImageAlt}
                 previewZoom={project.previewZoom}
                 surface="accent"
-                showTitle={false}
                 href={`/projects/${project.slug}`}
               />
             </li>
