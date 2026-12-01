@@ -8,7 +8,7 @@ const linkStyle =
 
 export function ContactsSection() {
   return (
-    <section id="contacts" aria-labelledby="contacts-title" className="relative flex flex-col gap-section">
+    <section id="contacts" aria-labelledby="contacts-title" className="relative flex flex-col gap-section py-section">
     <div className="flex flex-col gap-section">
       <div className="flex flex-col gap-4">
         <h2 id="contacts-title" className="text-heading text-accent">Let’s connect</h2>
