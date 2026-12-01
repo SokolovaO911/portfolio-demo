@@ -17,6 +17,7 @@ export function ContactForm() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "sending") return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
@@ -102,7 +103,7 @@ export function ContactForm() {
       </div>
       <div className="flex flex-col items-stretch gap-4 md:items-start">
         <Button type="submit" size="lg" disabled={status === "sending"} className="w-full md:w-auto">
-          Send message
+          {status === "sending" ? "Sending…" : "Send message"}
         </Button>
         <p className="text-small text-ink">I usually reply within 1–2 working days.</p>
         <p
@@ -110,11 +111,10 @@ export function ContactForm() {
           aria-live="polite"
           className={`text-small ${status === "error" ? "text-danger" : "text-accent"}`}
         >
-          {status === "sending" && "Sending…"}
-          {status === "success" && "Thank you, your message has been sent."}
+          {status === "success" && "Thank you, I received your message. I will reply to your e-mail within 1–2 working days."}
           {status === "error" && (
             <>
-              Could not send the message. Please write to{" "}
+              Your message was not sent. Try again or write to me at{" "}
               <a href={`mailto:${EMAIL}`} className="underline underline-offset-link">
                 {EMAIL}
               </a>
