@@ -74,9 +74,11 @@ export default function Home() {
                 className="w-full"
                 title={project.title}
                 description={project.summary}
-                image={project.caseImage}
-                imageAlt={project.caseImageAlt}
-                imagePosition="top"
+                image={project.cover}
+                imageAlt={project.coverAlt}
+                imagePosition={project.coverPosition}
+                preview={project.caseImage}
+                previewAlt={project.caseImageAlt}
                 surface="accent"
                 showTitle={false}
                 href={`/projects/${project.slug}`}

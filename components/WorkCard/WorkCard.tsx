@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { StaticImageData } from "next/image";
+import { EraseReveal } from "./EraseReveal";
 
 export type WorkCardProps = {
   /** Назва роботи. */
@@ -19,6 +20,10 @@ export type WorkCardProps = {
   surface?: "canvas" | "accent";
   /** Показувати назву текстом. Якщо обкладинка вже містить назву (логотип), вимкніть: назва лишається для скрінрідера. */
   showTitle?: boolean;
+  /** Превʼю роботи (необовʼязково): проявляється, коли курсор «стирає» обкладинку. */
+  preview?: StaticImageData;
+  /** Опис превʼю для скрінрідера. */
+  previewAlt?: string;
   /** Рядок над описом: тип і термін, наприклад «Mobile app · 1 month». */
   meta?: string;
   /** Додаткові класи для розміщення (ширина, відступи зовні). */
@@ -48,17 +53,23 @@ export function WorkCard({
   surface = "canvas",
   showTitle = true,
   meta,
+  preview,
+  previewAlt = "",
   href,
   className = "",
 }: WorkCardProps) {
   return (
     <Link href={href} className={[card, focusBySurface[surface], className].filter(Boolean).join(" ")}>
-      <Image
-        src={image}
-        alt={imageAlt}
-        sizes="(min-width: 48em) 33vw, 100vw"
-        className={`aspect-cover w-full object-cover ${imagePosition === "top" ? "object-top" : "object-center"}`}
-      />
+      {preview ? (
+        <EraseReveal front={image} back={preview} backAlt={previewAlt} />
+      ) : (
+        <Image
+          src={image}
+          alt={imageAlt}
+          sizes="(min-width: 48em) 33vw, 100vw"
+          className={`aspect-cover w-full object-cover ${imagePosition === "top" ? "object-top" : "object-center"}`}
+        />
+      )}
       <span className="flex flex-col gap-2">
         <span className={showTitle ? "block text-lead" : "sr-only"}>{title}</span>
         {meta ? (
