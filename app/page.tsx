@@ -72,9 +72,11 @@ export default function Home() {
             <li key={project.slug} className="flex">
               <WorkCard
                 className="w-full"
-                title={project.cardTitle}
+                title={project.title}
                 meta={project.cardMeta}
-                description={project.summary}
+                description={project.cardDescription}
+                tags={project.cardTags}
+                linkLabel="View case study"
                 image={project.cover}
                 imageAlt={project.coverAlt}
                 imagePosition={project.coverPosition}

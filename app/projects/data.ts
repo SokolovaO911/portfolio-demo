@@ -16,8 +16,10 @@ export type Project = {
   /** Збільшення превʼю від верхнього або нижнього краю: ховає зайве зверху чи знизу. */
   previewZoom?: "top" | "bottom";
   cardMeta: string;
-  /** Назва на картці: що зроблено і для кого, а не лише назва продукту. */
-  cardTitle: string;
+  /** Опис на картці. */
+  cardDescription: string;
+  /** Навички на картці через « · ». */
+  cardTags: string;
   caseImage: StaticImageData;
   caseImageAlt: string;
   type: string;
@@ -35,7 +37,8 @@ export const projects: Project[] = [
     cover: coverFosterlink,
     coverAlt: "FosterLink logo",
     cardMeta: "Mobile app · 1 month",
-    cardTitle: "FosterLink: designing a mobile app for animal foster care",
+    cardDescription: "A mobile app connecting animal shelters with people willing to provide temporary foster care.",
+    cardTags: "User Research · User Flows · UI Design",
     coverPosition: "top",
     previewZoom: "top",
     caseImage: caseFosterlink,
@@ -54,7 +57,8 @@ export const projects: Project[] = [
     cover: coverMindfullmood,
     coverAlt: "MindfullMood logo",
     cardMeta: "Responsive website · 2 months",
-    cardTitle: "MindfullMood: designing a self-care platform for emotional wellbeing",
+    cardDescription: "A self-care platform supporting emotional wellbeing through mindfulness, meditation, and journaling.",
+    cardTags: "UX Research · UI Kit · Responsive Design",
     caseImage: caseMindfullmood,
     caseImageAlt:
       "MindfullMood case study: research, personas, journey map, wireframes and screens",
@@ -70,8 +74,9 @@ export const projects: Project[] = [
       "Bringing people together through exciting adventures and unforgettable shared experiences.",
     cover: coverRedesign,
     coverAlt: "SpassImTeam logo",
-    cardMeta: "Redesign · 2 weeks",
-    cardTitle: "SpassImTeam: redesigning a website for adventure games",
+    cardMeta: "Website redesign · 2 weeks",
+    cardDescription: "A website redesign for an adventure game company, focused on visual identity and user experience.",
+    cardTags: "UI Design · Typography · Visual Identity",
     caseImage: caseRedesign,
     caseImageAlt:
       "Website redesign case study: research, prototype, moodboard, web design and UI kit",

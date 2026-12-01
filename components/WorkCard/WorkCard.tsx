@@ -26,6 +26,10 @@ export type WorkCardProps = {
   previewAlt?: string;
   /** Збільшення превʼю від верхнього або нижнього краю. */
   previewZoom?: "top" | "bottom";
+  /** Рядок навичок під описом, наприклад «User Research · UI Design». */
+  tags?: string;
+  /** Підпис посилання під описом, наприклад «View case study». Якщо задано, стрілка біля опису не показується. */
+  linkLabel?: string;
   /** Рядок над описом: тип і термін, наприклад «Mobile app · 1 month». */
   meta?: string;
   /** Додаткові класи для розміщення (ширина, відступи зовні). */
@@ -58,6 +62,8 @@ export function WorkCard({
   preview,
   previewAlt = "",
   previewZoom,
+  tags,
+  linkLabel,
   href,
   className = "",
 }: WorkCardProps) {
@@ -78,9 +84,19 @@ export function WorkCard({
         {meta ? (
           <span className="block text-caption uppercase">{meta}</span>
         ) : null}
-        <span className="block text-small">
-          {description} <span aria-hidden="true">→</span>
-        </span>
+        {linkLabel ? (
+          <>
+            <span className="block text-body">{description}</span>
+            {tags ? <span className="block text-small">{tags}</span> : null}
+            <span className="block text-body">
+              {linkLabel} <span aria-hidden="true">→</span>
+            </span>
+          </>
+        ) : (
+          <span className="block text-small">
+            {description} <span aria-hidden="true">→</span>
+          </span>
+        )}
       </span>
     </Link>
   );
