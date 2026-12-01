@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "./SiteHeader";
+import { SiteFooter } from "./SiteFooter";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function RootLayout({
         <main className="mx-auto flex w-full max-w-content flex-col gap-section px-8 pb-section pt-8 md:px-6">
           {children}
         </main>
+        <SiteFooter />
       </body>
     </html>
   );
