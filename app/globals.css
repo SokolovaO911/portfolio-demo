@@ -90,6 +90,11 @@
   outline-offset: var(--focus-offset);
 }
 
+/* Кадрування портрета: лишаємо ліву частину знімка, щоб обличчя не різалось */
+@utility object-portrait {
+  object-position: 10% center;
+}
+
 @utility underline-offset-link {
   text-underline-offset: var(--underline-offset-link);
 }
