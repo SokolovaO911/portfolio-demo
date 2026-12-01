@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <section className="flex flex-col gap-8 md:grid md:grid-cols-8 md:gap-x-0 md:pb-section tablet:flex tablet:flex-row tablet:items-start tablet:gap-0 lg:items-stretch">
-        <div className="flex md:col-span-3 tablet:w-hero-photo tablet:shrink-0 tablet:self-center lg:self-start">
+        <div className="flex md:col-span-3 tablet:w-hero-photo tablet:shrink-0 tablet:self-center lg:self-stretch">
           <div aria-hidden="true" className="w-8 shrink-0 tablet:w-3/19">
             <Image
               src={decorSquiggle}
@@ -25,7 +25,7 @@ export default function Home() {
             alt="Portrait of Olha Sokolova"
             priority
             sizes="(min-width: 48em) 27vw, 100vw"
-            className="aspect-portrait w-full min-w-0 flex-1 object-cover md:w-auto"
+            className="aspect-portrait w-full min-w-0 flex-1 object-cover md:w-auto lg:aspect-auto lg:h-0 lg:min-h-full"
           />
         </div>
         <div aria-hidden="true" className="hidden tablet:block tablet:w-hero-gap tablet:shrink-0" />
