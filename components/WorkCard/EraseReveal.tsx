@@ -11,6 +11,8 @@ type EraseRevealProps = {
   back: StaticImageData;
   /** Опис превʼю для скрінрідера. */
   backAlt: string;
+  /** Збільшити превʼю від верхнього краю (ховає низ) або від нижнього (ховає верх). */
+  zoom?: "top" | "bottom";
 };
 
 /** Товщина «гумки» як частка ширини зображення. */
@@ -22,7 +24,7 @@ const BRUSH = 0.3;
  * Стерте лишається стертим: логотип не повертається, поки не перезавантажити сторінку.
  * Клавіатурний фокус на картці стирає логотип повністю.
  */
-export function EraseReveal({ front, back, backAlt }: EraseRevealProps) {
+export function EraseReveal({ front, back, backAlt, zoom }: EraseRevealProps) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -121,7 +123,9 @@ export function EraseReveal({ front, back, backAlt }: EraseRevealProps) {
         src={back}
         alt={backAlt}
         sizes="(min-width: 48em) 33vw, 100vw"
-        className="absolute inset-0 size-full object-cover object-top"
+        className={`absolute inset-0 size-full object-cover object-top ${
+          zoom === "top" ? "origin-top scale-110" : zoom === "bottom" ? "origin-bottom scale-110" : ""
+        }`}
       />
       <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full" />
     </div>

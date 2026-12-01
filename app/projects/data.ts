@@ -13,6 +13,8 @@ export type Project = {
   cover: StaticImageData;
   coverAlt: string;
   coverPosition?: "top" | "center";
+  /** Збільшення превʼю від верхнього або нижнього краю: ховає зайве зверху чи знизу. */
+  previewZoom?: "top" | "bottom";
   cardMeta: string;
   caseImage: StaticImageData;
   caseImageAlt: string;
@@ -32,6 +34,7 @@ export const projects: Project[] = [
     coverAlt: "FosterLink logo",
     cardMeta: "Mobile app · 1 month",
     coverPosition: "top",
+    previewZoom: "top",
     caseImage: caseFosterlink,
     caseImageAlt: "FosterLink case study: research, flows, wireframes and screens",
     type: "Student project, mobile app",
@@ -41,6 +44,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mindfullmood",
+    previewZoom: "bottom",
     title: "MindfullMood",
     summary:
       "Helping people understand their emotions, practice mindfulness, and find inner balance.",

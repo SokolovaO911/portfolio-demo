@@ -24,6 +24,8 @@ export type WorkCardProps = {
   preview?: StaticImageData;
   /** Опис превʼю для скрінрідера. */
   previewAlt?: string;
+  /** Збільшення превʼю від верхнього або нижнього краю. */
+  previewZoom?: "top" | "bottom";
   /** Рядок над описом: тип і термін, наприклад «Mobile app · 1 month». */
   meta?: string;
   /** Додаткові класи для розміщення (ширина, відступи зовні). */
@@ -55,13 +57,14 @@ export function WorkCard({
   meta,
   preview,
   previewAlt = "",
+  previewZoom,
   href,
   className = "",
 }: WorkCardProps) {
   return (
     <Link href={href} className={[card, focusBySurface[surface], className].filter(Boolean).join(" ")}>
       {preview ? (
-        <EraseReveal front={image} back={preview} backAlt={previewAlt} />
+        <EraseReveal front={image} back={preview} backAlt={previewAlt} zoom={previewZoom} />
       ) : (
         <Image
           src={image}

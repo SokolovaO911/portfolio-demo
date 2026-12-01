@@ -79,6 +79,7 @@ export default function Home() {
                 imagePosition={project.coverPosition}
                 preview={project.caseImage}
                 previewAlt={project.caseImageAlt}
+                previewZoom={project.previewZoom}
                 surface="accent"
                 showTitle={false}
                 href={`/projects/${project.slug}`}
