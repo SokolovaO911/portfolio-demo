@@ -56,6 +56,7 @@ export default function Home() {
         </div>
       </section>
 
+      <AboutSection />
       <section
         id="projects"
         aria-labelledby="home-projects"
@@ -113,7 +114,6 @@ export default function Home() {
         </ul>
         </div>
       </section>
-      <AboutSection />
       <ContactsSection />
       <GetInTouchSection />
     </>
