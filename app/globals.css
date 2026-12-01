@@ -77,7 +77,7 @@
   --container-about-photo: calc(100% / 3); /* фото на сторінці About на планшеті */
   --container-about-offset: 20%; /* відступ зліва від тексту блока About на планшеті й десктопі */
   --container-menu: 50%; /* кнопка Menu у шапці на телефоні */
-  --spacing-section: 3.5rem; /* відстань між великими секціями: 56 px */
+  --spacing-section: 2.5rem; /* відстань між великими секціями на телефоні: 40 px */
 
   /* Фокус і підкреслення */
   --focus-width: 2px; /* товщина контуру фокуса */
@@ -88,6 +88,13 @@
 }
 
 /* Контур фокуса: колір задається окремо (outline-accent, outline-canvas) */
+/* На екранах від 768 px (md) відстань між секціями більша: 56 px */
+@media (min-width: 48em) {
+  :root {
+    --spacing-section: 3.5rem;
+  }
+}
+
 @utility outline-focus {
   outline-style: solid;
   outline-width: var(--focus-width);
