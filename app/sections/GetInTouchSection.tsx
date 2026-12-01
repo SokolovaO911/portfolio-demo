@@ -20,7 +20,7 @@ export function GetInTouchSection() {
           src={aboutPhoto}
           alt="Portrait of Olha Sokolova with the Eiffel Tower behind her"
           sizes="(min-width: 48em) 33vw, 100vw"
-          className="aspect-portrait w-full origin-top rotate-2 object-cover md:h-full md:aspect-auto md:object-left"
+          className="aspect-portrait w-full origin-top rotate-2 object-cover"
         />
       </div>
       <div className="md:col-span-2 md:col-start-2 md:row-start-2">
