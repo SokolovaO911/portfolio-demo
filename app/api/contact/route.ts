@@ -10,6 +10,7 @@ function clean(value: unknown) {
 export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
+    console.error("contact: RESEND_API_KEY is not set");
     return NextResponse.json({ error: "not-configured" }, { status: 500 });
   }
 
@@ -33,22 +34,29 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "invalid", errors }, { status: 400 });
   }
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: "Portfolio <onboarding@resend.dev>",
-      to: [TO],
-      reply_to: email,
-      subject: `Message from ${name} via portfolio`,
-      text: `${message}\n\n— ${name} (${email})`,
-    }),
-  });
+  let response: Response;
+  try {
+    response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "Portfolio <onboarding@resend.dev>",
+        to: [TO],
+        reply_to: email,
+        subject: `Message from ${name} via portfolio`,
+        text: `${message}\n\n— ${name} (${email})`,
+      }),
+    });
+  } catch (error) {
+    console.error("contact: request to Resend failed", error);
+    return NextResponse.json({ error: "send-failed" }, { status: 502 });
+  }
 
   if (!response.ok) {
+    console.error("contact: Resend responded", response.status, await response.text().catch(() => ""));
     return NextResponse.json({ error: "send-failed" }, { status: 502 });
   }
   return NextResponse.json({ ok: true });

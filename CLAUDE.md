@@ -89,3 +89,11 @@
 
 - План сайту: `docs/site-plan.md`
 - Storybook: `npm run storybook`, відкривається на `http://localhost:6006`
+
+## Форма заявки
+
+- Форма: `app/sections/ContactForm.tsx` (клієнт), перевірка полів у `app/sections/contactValidation.ts` (спільна для клієнта й сервера).
+- Прийом заявок: `app/api/contact/route.ts`. Перевіряє пастку для ботів (поле `ref_code`), поля, і надсилає лист через Resend REST API (`https://api.resend.com/emails`). Пакет `resend` не використовуємо.
+- Лист: від `Portfolio <onboarding@resend.dev>`, `reply_to` — пошта відвідувача, текст простий, без HTML. Отримувач: `CONTACT_TO_EMAIL` або пошта з коду.
+- Ключ у змінній `RESEND_API_KEY`: у `.env.local` і на Vercel (Production і Preview). Файли `.env*` не читаємо, ключ у код і в чат не пишемо.
+- Будь-яка помилка (немає ключа, збій запиту, помилка Resend) пишеться в `console.error` на сервері без ключа, а відвідувач бачить повідомлення про збій над формою.
