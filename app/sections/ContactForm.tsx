@@ -74,7 +74,7 @@ export function ContactForm() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div role="status" aria-live="polite" className={`text-small ${failed ? "text-danger" : "text-ink"}`}>
+      <div role="status" aria-live="polite" className={`${failed ? "text-small text-danger" : "text-lead text-ink"}`}>
         {status === "success" && "Thank you, I received your message. I will reply to your e-mail within 1–2 working days."}
         {failed && (
           <>
