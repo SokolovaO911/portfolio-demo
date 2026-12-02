@@ -118,6 +118,8 @@ export function Button({
     control = (
       <Link
         href={href}
+        // Файл для завантаження (PDF) не сторінка: без prefetch, інакше в консолі зʼявляється 404.
+        prefetch={linkProps.download ? false : undefined}
         className={classes}
         {...linkProps}
         {...a11y}
