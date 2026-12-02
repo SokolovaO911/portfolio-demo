@@ -46,7 +46,7 @@ export async function POST(request: Request) {
         from: "Portfolio <onboarding@resend.dev>",
         to: [TO],
         reply_to: email,
-        subject: `Message from ${name} via portfolio`,
+        subject: `Заявка з сайту від ${name}`,
         text: `${message}\n\n— ${name} (${email})`,
       }),
     });
