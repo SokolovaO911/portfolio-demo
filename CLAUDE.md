@@ -89,6 +89,7 @@
 ## Посилання
 
 - План сайту: `docs/site-plan.md`
+- Сторінка About: `docs/about.md`; сторінка Contact: `docs/contact.md`
 - Опис головної сторінки по секціях (id, зміст, поведінка на 375, 768, 1024 і 1440): `docs/homepage.md`
 - Спільне для всіх сторінок (шапка, футер, обгортка сторінки): `docs/layout.md`
 - Storybook: `npm run storybook`, відкривається на `http://localhost:6006`
