@@ -4,8 +4,8 @@ import { Navigation } from "@/components/Navigation/Navigation";
 
 const items = [
   { label: "Projects", href: "/#projects" },
-  { label: "About Me", href: "/#about" },
-  { label: "Contact", href: "/#contacts" },
+  { label: "About Me", href: "/about" },
+  { label: "Contact", href: "/contacts" },
 ];
 
 export function SiteHeader() {
