@@ -1,15 +1,15 @@
 import Link from "next/link";
+import { Button } from "@/components/Button/Button";
 import { SiteNav } from "./SiteNav";
 
 const items = [
   { label: "Projects", href: "/#projects" },
   { label: "About Me", href: "/about" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export function SiteHeader() {
   return (
-    <header id="nav" className="mx-auto flex w-full max-w-content flex-wrap items-center justify-between gap-6 px-8 pt-6 md:px-6 md:pt-8 lg:grid lg:grid-cols-4 lg:gap-0">
+    <header id="nav" className="mx-auto flex w-full max-w-content flex-wrap items-center justify-between gap-6 px-8 pt-6 md:flex-nowrap md:justify-start md:gap-8 md:px-6 md:pt-8">
       <Link
         href="/"
         aria-label="Olha Sokolova, home"
@@ -17,7 +17,12 @@ export function SiteHeader() {
       >
         <span className="text-accent">S</span>D
       </Link>
-      <SiteNav items={items} className="w-menu md:w-auto md:flex-1 md:pl-6 md:pr-6 lg:col-span-2 lg:pl-0 lg:pr-section" />
+      <SiteNav items={items} className="w-menu md:ml-auto md:w-auto" />
+      <div className="w-full shrink-0 md:w-auto">
+        <Button href="/contact" size="lg" className="w-full">
+          Contact
+        </Button>
+      </div>
     </header>
   );
 }

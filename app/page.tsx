@@ -93,7 +93,7 @@ export default function Home() {
           <Button href="/contact#contact-form" size="lg" surface="accent" className="w-full">
             Write to me
           </Button>
-          <Button href="/#about" size="lg" variant="secondary" surface="accent" className="w-full">
+          <Button href="/about" size="lg" variant="secondary" surface="accent" className="w-full">
             About me
           </Button>
         </div>

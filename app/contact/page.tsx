@@ -30,13 +30,7 @@ export default function ContactsPage() {
         <h2 id="c-write" className="text-lead text-ink">
           Write to me
         </h2>
-        <a
-          href={`mailto:${EMAIL}`}
-          className={`text-body ${linkStyle}`}
-        >
-          {EMAIL}
-        </a>
-        <CopyEmailButton email={EMAIL} />
+        <CopyEmailButton email={EMAIL} linkClassName={linkStyle} />
       </section>
 
       <section aria-labelledby="c-other" className="flex flex-col gap-4">
@@ -105,7 +99,7 @@ export default function ContactsPage() {
     </div>
     </div>
     <section id="contact-form" aria-labelledby="contact-form-title" className="flex flex-col gap-8">
-      <h2 id="contact-form-title" className="text-heading text-ink">
+      <h2 id="contact-form-title" className="text-lead text-ink">
         Or write here
       </h2>
       <div className="max-w-prose">
