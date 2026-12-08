@@ -6,6 +6,7 @@ import decorSquiggle from "@/assets/decor-squiggle.png";
 import { projects } from "./projects/data";
 import { AboutSection } from "./sections/AboutSection";
 import { ContactsSection } from "./sections/ContactsSection";
+import { GetInTouchSection } from "./sections/GetInTouchSection";
 
 export default function Home() {
   return (
@@ -90,7 +91,7 @@ export default function Home() {
         </ul>
         </div>
         <div className="relative grid gap-6 md:mt-section md:grid-cols-2 md:justify-center md:gap-8 md:self-center">
-          <Button href="/contact#contact-form" size="lg" surface="accent" className="w-full">
+          <Button href="/#get-in-touch" size="lg" surface="accent" className="w-full">
             Write to me
           </Button>
           <Button href="/about" size="lg" variant="secondary" surface="accent" className="w-full">
@@ -100,6 +101,7 @@ export default function Home() {
       </section>
       <AboutSection />
       <ContactsSection />
+      <GetInTouchSection />
     </>
   );
 }

@@ -20,7 +20,7 @@ export type NavigationProps = {
 };
 
 const link =
-  "block whitespace-nowrap py-2 text-lead font-sans md:py-0 " +
+  "block whitespace-nowrap py-2 text-lead font-sans lg:py-0 " +
   "focus-visible:outline-focus focus-visible:outline-accent";
 
 /**
@@ -62,7 +62,7 @@ export function Navigation({
       aria-label="Main"
       className={["relative", className].filter(Boolean).join(" ")}
     >
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <Button
           variant="secondary"
           size="lg"
@@ -78,7 +78,7 @@ export function Navigation({
         id={listId}
         className={[
           "absolute left-0 top-full z-10 mt-2 min-w-full flex-col gap-2 border border-line bg-surface p-4",
-          "md:static md:mt-0 md:flex md:flex-row md:items-center md:justify-between md:gap-8 md:border-0 md:bg-transparent md:p-0",
+          "lg:static lg:mt-0 lg:flex lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:border-0 lg:bg-transparent lg:p-0",
           open ? "flex" : "hidden",
         ].join(" ")}
       >
