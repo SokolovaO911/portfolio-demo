@@ -59,7 +59,7 @@
 - `Button`: кнопка або посилання (`href`). Варіанти `primary` (`bg-accent`, текст `canvas`) і `secondary` (межа `ink-muted`), розміри `md`, `lg`. Стани: hover, focus, disabled через `aria-disabled` і пояснення `disabledReason`.
 - `FormField`: поле з підписом над ним. Параметри `error`, `errorMessage`, `multiline`, `required`. Стани: hover, focus, disabled, помилка (`danger`).
 - `WorkCard`: клікабельна картка проєкту з обкладинкою `aspect-cover`. Параметри `imagePosition`, `showTitle`, `meta`, `surface` (`canvas` або `accent`: від нього залежить колір фокуса). Hover: заливка `canvas`, текст `ink`.
-- `Navigation`: меню сайту. На вузькому екрані згортається в кнопку «Menu», Escape закриває. Активний пункт: `underline-current`, `aria-current="page"`.
+- `Navigation`: меню сайту. На вузькому екрані згортається в кнопку «Menu», Escape закриває; також закривається при виборі пункту й зміні адреси; пункти й кнопка Menu не нижчі за 44 px. Активний пункт: `underline-current`, `aria-current="page"`.
 
 ## Правила
 

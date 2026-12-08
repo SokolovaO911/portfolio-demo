@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const linkStyle =
-  "underline underline-offset-link hover:no-underline " +
+  "inline-block py-2 underline underline-offset-link hover:no-underline " +
   "focus-visible:outline-focus focus-visible:outline-accent";
 
 export function SiteFooter() {
@@ -17,7 +17,7 @@ export function SiteFooter() {
             <span className="text-accent">S</span>D
           </Link>
           <p className="text-small">© {new Date().getFullYear()} Olha Sokolova</p>
-          <ul className="flex flex-col gap-2 text-small md:flex-row md:gap-6">
+          <ul className="flex flex-col text-small md:flex-row md:gap-6">
             <li>
               <a href="mailto:okulevycholha@gmail.com" className={linkStyle}>
                 Email

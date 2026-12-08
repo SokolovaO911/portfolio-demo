@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/components/Button/Button";
-import { SiteNav } from "./SiteNav";
+import { SiteContactButton, SiteNav } from "./SiteNav";
 
 const items = [
   { label: "Projects", href: "/#projects" },
@@ -19,9 +18,7 @@ export function SiteHeader() {
       </Link>
       <SiteNav items={items} className="w-menu md:ml-auto md:w-auto" />
       <div className="w-full shrink-0 md:w-auto">
-        <Button href="/contact" size="lg" className="w-full">
-          Contact
-        </Button>
+        <SiteContactButton />
       </div>
     </header>
   );

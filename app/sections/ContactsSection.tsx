@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Button } from "@/components/Button/Button";
+import Link from "next/link";
+import { CopyEmailButton } from "./CopyEmailButton";
 import decorHand from "@/assets/decor-hand-contact.png";
 
 const linkStyle =
@@ -9,73 +10,21 @@ const linkStyle =
 export function ContactsSection() {
   return (
     <section id="contacts" aria-labelledby="contacts-title" className="relative flex flex-col gap-section py-section">
-    <div className="flex flex-col gap-section">
+    <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-4">
         <h2 id="contacts-title" className="text-heading text-accent">Let’s connect</h2>
-        <p className="hyphens-auto text-justify text-body text-ink">
-          I’m looking for a full-time job in UI/UX design in Freiburg and the
-          surrounding area: remote, on-site or hybrid. I’d be glad to tell you
-          about my projects and learn more about your team.
+        <p className="max-w-prose hyphens-auto lg:max-w-1/2 xl:max-w-prose text-justify text-body text-ink">
+          I’d be glad to tell you about my projects and learn more about your
+          team.
         </p>
       </div>
 
-      <section aria-labelledby="c-write" className="flex flex-col gap-4">
-        <h3 id="c-write" className="text-lead text-ink">
-          Write to me
-        </h3>
-        <a
-          href="mailto:okulevycholha@gmail.com"
-          className={`text-body ${linkStyle}`}
-        >
-          okulevycholha@gmail.com
-        </a>
-      </section>
-
-      <section aria-labelledby="c-other" className="flex flex-col gap-4">
-        <h3 id="c-other" className="text-lead text-ink">
-          Other ways to reach me
-        </h3>
-        <ul className="flex flex-col gap-2 text-body text-ink">
-          <li>
-            LinkedIn:{" "}
-            <a
-              href="https://www.linkedin.com/in/olha-okulevych/"
-              target="_blank"
-              rel="noopener"
-              className={linkStyle}
-            >
-              linkedin.com/in/olha-okulevych
-            </a>
-          </li>
-          <li>
-            Behance:{" "}
-            <a
-              href="https://www.behance.net/olhaokulevych"
-              target="_blank"
-              rel="noopener"
-              className={linkStyle}
-            >
-              behance.net/olhaokulevych
-            </a>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="c-resume" className="flex flex-col gap-4">
-        <h3 id="c-resume" className="text-lead text-ink">
-          Resume
-        </h3>
-        <div>
-          <Button
-            href="/Olha_Okulevych_Resume.pdf"
-            size="lg"
-            className="w-full md:w-auto"
-            download
-          >
-            Download resume (PDF)
-          </Button>
-        </div>
-      </section>
+      <div className="flex flex-col gap-4 text-body text-ink">
+        <CopyEmailButton email="okulevycholha@gmail.com" linkClassName={linkStyle} />
+        <Link href="/contact" className={linkStyle}>
+          More ways to get in touch
+        </Link>
+      </div>
     </div>
     <Image
       src={decorHand}
@@ -92,7 +41,7 @@ export function ContactsSection() {
         src={decorHand}
         alt=""
         sizes="52vw"
-        className="absolute bottom-0 right-0 w-1/2 translate-x-1/8"
+        className="absolute bottom-0 right-0 w-1/2 translate-x-1/5 translate-y-1/3"
       />
     </div>
     </section>

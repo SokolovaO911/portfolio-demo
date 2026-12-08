@@ -6,6 +6,7 @@ const meta = {
   component: Navigation,
   parameters: {
     docs: { story: { inline: false, height: "20rem" } },
+    nextjs: { appDirectory: true },
   },
   decorators: [
     (Story) => (
@@ -17,7 +18,7 @@ const meta = {
   argTypes: {
     activeHref: {
       control: "select",
-      options: ["/#projects", "/#about", "/#contacts", ""],
+      options: ["/#projects", "/about", "/contact", ""],
       description: "Активний пункт (порожнє значення: жоден не активний)",
     },
     items: { control: false },
@@ -25,8 +26,8 @@ const meta = {
   args: {
     items: [
       { label: "Projects", href: "/#projects" },
-      { label: "About Me", href: "/#about" },
-      { label: "Contact", href: "/#contacts" },
+      { label: "About Me", href: "/about" },
+      { label: "Contact", href: "/contact" },
     ],
     activeHref: "/#projects",
   },
@@ -36,3 +37,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+export const AboutActive: Story = { args: { activeHref: "/about" } };
+
+export const ContactActive: Story = { args: { activeHref: "/contact" } };
+
+export const NoActive: Story = { args: { activeHref: "" } };

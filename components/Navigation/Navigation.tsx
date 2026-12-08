@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "../Button/Button";
 
@@ -19,7 +20,7 @@ export type NavigationProps = {
 };
 
 const link =
-  "block whitespace-nowrap text-lead font-sans " +
+  "block whitespace-nowrap py-2 text-lead font-sans md:py-0 " +
   "focus-visible:outline-focus focus-visible:outline-accent";
 
 /**
@@ -34,6 +35,14 @@ export function Navigation({
   const [open, setOpen] = useState(false);
   const listId = useId();
   const rootRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+
+  // Меню закривається при зміні адреси.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     if (!open) return;

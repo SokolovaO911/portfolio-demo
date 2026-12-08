@@ -5,7 +5,7 @@ import * as NavigationStories from "./Navigation.stories";
 
 # Navigation
 
-Меню сайту: Projects, About Me, Contact. На широкому екрані пункти стоять у ряд. На вузькому екрані меню згортається в кнопку, а відкрите показується поверх контенту, не зсуваючи сторінку вниз.
+Меню сайту: Projects, About Me (кнопка Contact стоїть поруч у шапці й також отримує `aria-current`). На широкому екрані пункти стоять у ряд. На вузькому екрані меню згортається в кнопку, а відкрите показується поверх контенту, не зсуваючи сторінку вниз.
 
 <Canvas of={NavigationStories.Playground} />
 
@@ -27,7 +27,7 @@ import * as NavigationStories from "./Navigation.stories";
 - Hover: текст стає `accent` (14,3:1).
 - Активний пункт: текст `accent` і підкреслення, тож активність видно не лише кольором. Позначається `aria-current="page"`.
 - Focus клавішею Tab: контур `outline-focus` кольору `accent`, контраст до фону 14,3:1.
-- Вузький екран: кнопка Menu (вторинна кнопка) займає всю ширину блока меню, відкрите меню лежить поверх контенту на фоні `surface` з межею `line`. Закривається клавішею Escape (фокус повертається на кнопку) або вибором пункту.
+- Вузький екран: кнопка Menu (вторинна кнопка) займає всю ширину блока меню, відкрите меню лежить поверх контенту на фоні `surface` з межею `line`. Закривається клавішею Escape (фокус повертається на кнопку), вибором пункту або зміною адреси. Закрите меню приховане (`hidden`), тож пункти не потрапляють у Tab. Кнопка Menu і пункти відкритого меню не нижчі за 44 px (`py-2` на пункті).
 
 ## Токени
 
@@ -50,8 +50,8 @@ import { Navigation } from "@/components/Navigation/Navigation";
 <Navigation
   items={[
     { label: "Projects", href: "/#projects" },
-    { label: "About Me", href: "/#about" },
-    { label: "Contact", href: "/#contacts" },
+    { label: "About Me", href: "/about" },
+    { label: "Contact", href: "/contact" },
   ]}
   activeHref="/#projects"
 />
