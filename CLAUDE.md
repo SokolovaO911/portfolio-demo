@@ -4,7 +4,7 @@
 
 ## Проєкт і стек
 
-Сайт-портфоліо UI/UX-дизайнерки: одна головна сторінка з блоками (projects, about, contacts, get-in-touch; секції в `app/sections/`) і сторінки кейсів `/projects/<slug>`. Кнопки й меню ведуть на блоки через якорі (`/#about`); старі адреси `/about` та ін. перенаправлені в `next.config.ts`. Темна тема, прямі кути, жовтий акцент.
+Сайт-портфоліо UI/UX-дизайнерки: одна головна сторінка з блоками (projects, about, contacts; секції в `app/sections/`) і сторінки кейсів `/projects/<slug>`. Меню й кнопки ведуть на блоки головної через якорі (`/#projects`), на сторінки `/about` і `/contact` та на форму `/contact#contact-form`; старі адреси (`/projects`, `/contacts`, `/get-in-touch`) перенаправлені в `next.config.ts`. Темна тема, прямі кути, жовтий акцент.
 
 - Next.js (App Router), TypeScript, Tailwind CSS v4.
 - Сторінки в `app/`, компоненти в `components/`, Storybook у `.storybook/` і `stories/`.
@@ -48,7 +48,7 @@
 - Пропорції: `aspect-portrait` (3:4), `aspect-cover` (16:9), `aspect-case-logo` (2:1).
 - Розкладка сторінок: `max-w-content` (1120 px), `max-w-prose` (664 px), точка перелому `tablet` (896 px) між `md` і `lg`.
 - Ширини курсу і префікси Tailwind: 375 px без префікса (телефон), 768 px `md:`, 1024 px `lg:`, 1440 px `xl:` (діє від 1280 px, ширини між ними поводяться як найближча менша). `sm:` і `2xl:` не використовуємо. Свідоме відхилення: власна точка `tablet:` (896 px) для героя й блока About між 768 і 1024.
-- Секції головної мають `id`: `nav`, `hero`, `projects`, `about`, `contacts`, `get-in-touch`, `footer`. Меню й кнопки ведуть на них якорями.
+- Секції головної мають `id`: `nav`, `hero`, `projects`, `about`, `contacts`, `footer`. Меню й кнопки ведуть на них якорями.
 - Ширини блоків (відсотки від батьківського): `w-hero-photo` (19/60), `w-hero-gap` (1/15), `w-cards` (75%), `w-cards-offset` (12,5%, ряд карток по центру), `w-about-photo` (1/3), `w-about-offset` (20%, відступ зліва від тексту About), `w-menu` (50%).
 - Фокус і підкреслення: `outline-focus` (колір окремо, `outline-accent`), `underline-offset-link`, `underline-current`, `object-portrait` (кадрування портрета, лишається ліва частина знімка), `grid-rows-title-fill` (сітка: перший рядок за висотою заголовка, другий займає решту). Не використовуй `outline-2`, `outline-offset-2`, `underline-offset-4/8`, `decoration-2`.
 

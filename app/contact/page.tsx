@@ -1,8 +1,12 @@
 import Image from "next/image";
 import { Button } from "@/components/Button/Button";
 import decorHand from "@/assets/decor-hand-contact.png";
+import { ContactForm } from "../sections/ContactForm";
+import { CopyEmailButton } from "../sections/CopyEmailButton";
 
 export const metadata = { title: "Contact — Olha Sokolova" };
+
+const EMAIL = "okulevycholha@gmail.com";
 
 const linkStyle =
   "text-accent underline underline-offset-link hover:text-ink " +
@@ -10,10 +14,11 @@ const linkStyle =
 
 export default function ContactsPage() {
   return (
+    <div className="flex flex-col gap-section">
     <div className="relative flex flex-col gap-section">
     <section className="flex flex-col gap-section">
-      <div className="flex flex-col gap-4">
-        <h1 className="text-heading text-accent">Let’s connect</h1>
+      <div id="contact-intro" className="flex flex-col gap-4">
+        <h1 className="text-heading text-accent">Contact</h1>
         <p className="hyphens-auto text-justify text-body text-ink">
           I’m looking for a full-time job in UI/UX design in Freiburg and the
           surrounding area: remote, on-site or hybrid. I’d be glad to tell you
@@ -26,11 +31,12 @@ export default function ContactsPage() {
           Write to me
         </h2>
         <a
-          href="mailto:okulevycholha@gmail.com"
+          href={`mailto:${EMAIL}`}
           className={`text-body ${linkStyle}`}
         >
-          okulevycholha@gmail.com
+          {EMAIL}
         </a>
+        <CopyEmailButton email={EMAIL} />
       </section>
 
       <section aria-labelledby="c-other" className="flex flex-col gap-4">
@@ -97,6 +103,15 @@ export default function ContactsPage() {
         className="absolute bottom-0 right-0 w-1/2 translate-x-1/8"
       />
     </div>
+    </div>
+    <section id="contact-form" aria-labelledby="contact-form-title" className="flex flex-col gap-8">
+      <h2 id="contact-form-title" className="text-heading text-ink">
+        Or write here
+      </h2>
+      <div className="max-w-prose">
+        <ContactForm />
+      </div>
+    </section>
     </div>
   );
 }

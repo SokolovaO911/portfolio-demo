@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Button } from "@/components/Button/Button";
 import { SiteNav } from "./SiteNav";
 
 const items = [
@@ -19,11 +18,6 @@ export function SiteHeader() {
         <span className="text-accent">S</span>D
       </Link>
       <SiteNav items={items} className="w-menu md:w-auto md:flex-1 md:pl-6 md:pr-6 lg:col-span-2 lg:pl-0 lg:pr-section" />
-      <div className="w-full shrink-0 md:w-auto">
-        <Button href="/#get-in-touch" size="lg" className="w-full">
-          Write to me
-        </Button>
-      </div>
     </header>
   );
 }
