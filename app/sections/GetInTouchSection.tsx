@@ -1,43 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
-import aboutPhoto from "@/assets/about-photo.jpg";
-import decorPaperclip from "@/assets/decor-paperclip.png";
+import decorHand from "@/assets/decor-hand-contact.png";
 import { ContactForm } from "./ContactForm";
 
 export function GetInTouchSection() {
   return (
-    <section id="get-in-touch" aria-labelledby="get-in-touch-title" className="grid gap-8 md:grid-cols-3 md:grid-rows-title-fill md:gap-x-8">
-      <h2 id="get-in-touch-title" className="text-heading text-ink md:col-span-2 md:col-start-2 md:row-start-1">
+    <section id="get-in-touch" aria-labelledby="get-in-touch-title" className="relative flex flex-col gap-8">
+      <h2 id="get-in-touch-title" className="text-heading text-ink">
         Have a question or a project in mind?
       </h2>
-      <div className="relative md:col-span-1 md:col-start-1 md:row-span-2 md:row-start-1">
-        <Image
-          src={decorPaperclip}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-6 left-3/4 z-10 w-1/5"
-        />
-        <Image
-          src={aboutPhoto}
-          alt="Portrait of Olha Sokolova with the Eiffel Tower behind her"
-          sizes="(min-width: 48em) 33vw, 100vw"
-          className="aspect-portrait w-full origin-top rotate-2 object-cover md:h-full md:aspect-auto md:object-portrait"
-        />
+      <div className="flex max-w-prose flex-col gap-8">
+        <ContactForm />
+        <p className="text-small text-ink">
+          More ways to get in touch are on the{" "}
+          <Link
+            href="/contact"
+            className="text-accent underline underline-offset-link hover:text-ink focus-visible:outline-focus focus-visible:outline-accent"
+          >
+            Contact page
+          </Link>
+          .
+        </p>
       </div>
-      <div className="md:col-span-2 md:col-start-2 md:row-start-2">
-        <div className="flex flex-col gap-8">
-          <ContactForm />
-          <p className="text-small text-ink">
-            More ways to get in touch are on the{" "}
-            <Link
-              href="/contact"
-              className="text-accent underline underline-offset-link hover:text-ink focus-visible:outline-focus focus-visible:outline-accent"
-            >
-              Contact page
-            </Link>
-            .
-          </p>
-        </div>
+      <Image
+        src={decorHand}
+        alt=""
+        aria-hidden="true"
+        sizes="100vw"
+        className="pointer-events-none -mr-8 ml-auto w-full translate-x-1/6 md:-mr-6 md:w-1/2 lg:hidden"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-screen -translate-x-1/2 lg:block"
+      >
+        <Image
+          src={decorHand}
+          alt=""
+          sizes="52vw"
+          className="absolute bottom-0 right-0 w-1/2 translate-x-1/8 translate-y-1/4"
+        />
       </div>
     </section>
   );
