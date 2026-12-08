@@ -74,7 +74,7 @@ export default function ContactsPage() {
             className="w-full md:w-auto"
             download
           >
-            Resume (PDF)
+            Download PDF
           </Button>
         </div>
       </section>
