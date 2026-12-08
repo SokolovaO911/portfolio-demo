@@ -58,11 +58,10 @@ export default function AboutPage() {
           I come from marketing: before design I worked as a marketing
           specialist in advertising. During my studies I designed three
           projects on my own: FosterLink, a mobile app that connects animal
-          shelters with people willing to foster (about a month); MindfullMood,
-          a responsive website for taking care of your emotional state (about
-          two months); and a redesign of an adventure-games company’s website
-          (about two weeks). The third shows that the same approach works in
-          any field.
+          shelters with people willing to foster; MindfullMood, a responsive
+          website for taking care of your emotional state; and a redesign of
+          an adventure-games company’s website. The third shows that the same
+          approach works in any field.
         </p>
         <div>
           <Button

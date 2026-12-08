@@ -12,7 +12,7 @@
    768, 1024 и 1440: заголовок на всю ширину страницы (в одну строку примерно от 1100 px шириной окна, на более узких переносится); под ним сетка из 8 колонок: слева (5 колонок) био и блоки 2–4 друг под другом, справа (3 колонки) портрет начинается чуть ниже верха био (отступ 24 px), напротив текста. Блоки 3 и 4 идут ниже в левой колонке.
 
 2. Опыт (id: `about-experience`).
-   Содержимое: заголовок «Experience»; абзац «I come from marketing: before design I worked as a marketing specialist in advertising. During my studies I designed three projects on my own: FosterLink, a mobile app that connects animal shelters with people willing to foster (about a month); MindfullMood, a responsive website for taking care of your emotional state (about two months); and a redesign of an adventure-games company’s website (about two weeks). The third shows that the same approach works in any field.»; кнопка «Resume (PDF)» (скачивает `/Olha_Okulevych_Resume.pdf`).
+   Содержимое: заголовок «Experience»; абзац «I come from marketing: before design I worked as a marketing specialist in advertising. During my studies I designed three projects on my own: FosterLink, a mobile app that connects animal shelters with people willing to foster; MindfullMood, a responsive website for taking care of your emotional state; and a redesign of an adventure-games company’s website. The third shows that the same approach works in any field.»; кнопка «Resume (PDF)» (скачивает `/Olha_Okulevych_Resume.pdf`).
    375: текст и кнопка на всю ширину. 768 и шире: текст в левой колонке (не шире `prose`), кнопка по ширине текста.
 
 3. Факты (id: `about-facts`).
