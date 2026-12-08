@@ -70,6 +70,7 @@ export default function ContactsPage() {
         <div>
           <Button
             href="/Olha_Okulevych_Resume.pdf"
+            variant="secondary"
             size="lg"
             className="w-full md:w-auto"
             download
