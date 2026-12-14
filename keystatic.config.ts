@@ -21,6 +21,7 @@ export default config({
       format: { contentField: "content" },
       entryLayout: "content",
       columns: ["order", "draft"],
+      previewUrl: "/preview/start?to=/projects/{slug}",
       schema: {
         title: fields.slug({
           name: {

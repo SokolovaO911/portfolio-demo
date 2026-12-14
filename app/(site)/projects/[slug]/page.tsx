@@ -2,17 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/Button/Button";
 import { pageMeta } from "@/lib/seo";
-import { getPublishedWork } from "@/lib/work";
+import { getBuiltWork, getPublishedWork } from "@/lib/work";
 import { WorkList } from "../WorkList";
 import { CaseContent } from "./CaseContent";
 
 type Params = { slug: string };
 
-// Адреси, яких немає в списку (зокрема чернетки), показують «не знайдено».
-export const dynamicParams = false;
-
+// Адреси, яких немає в списку (зокрема чернетки без превʼю), показують «не знайдено».
 export async function generateStaticParams(): Promise<Params[]> {
-  return (await getPublishedWork()).map(({ slug }) => ({ slug }));
+  return (await getBuiltWork()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }) {

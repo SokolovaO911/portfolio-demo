@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
+import { PreviewBanner } from "./PreviewBanner";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import "../globals.css";
 
@@ -19,6 +20,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth" className="motion-safe:scroll-smooth">
       <body>
         <div className="overflow-x-clip">
+          <PreviewBanner />
           <SiteHeader />
           <main className="mx-auto flex w-full max-w-content flex-col gap-section px-8 pb-section pt-8 md:px-6">
             {children}

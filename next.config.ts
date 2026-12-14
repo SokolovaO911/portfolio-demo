@@ -4,6 +4,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // У режимі GitHub локальна адмінка переходить на 127.0.0.1.
   allowedDevOrigins: ["127.0.0.1"],
+  // Картинки превʼю чернеток беруться прямо з репозиторію.
+  images: {
+    remotePatterns: [new URL("https://raw.githubusercontent.com/SokolovaO911/portfolio-demo/**")],
+  },
   async redirects() {
     return [
       { source: "/contacts", destination: "/contact", permanent: false },

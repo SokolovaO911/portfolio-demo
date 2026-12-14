@@ -3,10 +3,10 @@ import Image from "next/image";
 import Markdoc, { Tag, type Config, type Node, type RenderableTreeNode } from "@markdoc/markdoc";
 import { publicImage } from "@/lib/work";
 
-function CaseImage({ src, alt }: { src: string; alt?: string }) {
+async function CaseImage({ src, alt }: { src: string; alt?: string }) {
   return (
     <Image
-      {...publicImage(src)}
+      {...(await publicImage(src))}
       alt={alt ?? ""}
       sizes="(min-width: 70em) 67em, 100vw"
       className="h-auto w-full"
