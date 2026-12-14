@@ -10,7 +10,7 @@ Nov 9, 2026 · @Olha
 
 ## 2. Структура сайта
 
-Главная содержит блоки Projects, About, Contacts и Get in touch (About и Contacts короткие, со ссылками на полные страницы; форма есть и на главной). Отдельные страницы: `/about`, `/contact` (форма заявки тоже здесь) и кейсы `/projects/[slug]`. Шапка и футер общие, описаны в `docs/layout.md`. Старые адреса перенаправляют: `/projects` на `/#projects`, `/get-in-touch` на `/#get-in-touch`, `/contacts` на `/contact`.
+Главная содержит блоки Projects, About, Contacts и Get in touch (About и Contacts короткие, со ссылками на полные страницы; форма есть и на главной). Отдельные страницы: `/about`, `/contact` (форма заявки тоже здесь) и кейсы `/projects/[slug]`. Шапка и футер общие, описаны в `docs/layout.md`. Список кейсов — `/projects`, данные кейсов приходят из Keystatic. Старые адреса перенаправляют: `/get-in-touch` на `/#get-in-touch`, `/contacts` на `/contact`.
 
 | Блок / страница | Назначение |
 | --- | --- |

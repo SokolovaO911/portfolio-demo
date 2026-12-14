@@ -1,9 +1,13 @@
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { Button } from "@/components/Button/Button";
 import aboutPhoto from "@/assets/about-photo.jpg";
 import decorPaperclip from "@/assets/decor-paperclip.png";
 
-export const metadata = { title: "About — Olha Sokolova" };
+export const metadata = pageMeta(
+  "About — Olha Sokolova",
+  "About Olha Sokolova, a junior UI/UX designer looking for a full-time job in Freiburg and the surrounding area.",
+);
 
 function Portrait({ className }: { className: string }) {
   return (

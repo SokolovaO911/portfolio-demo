@@ -14,3 +14,6 @@ storybook-static
 public/storybook
 
 *.swp
+
+# робочі файли, не для репозиторію
+Claude outputs/

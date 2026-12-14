@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { validateContact } from "@/app/sections/contactValidation";
+import { validateContact } from "@/app/(site)/sections/contactValidation";
 
 const TO = process.env.CONTACT_TO_EMAIL ?? "okulevycholha@gmail.com";
 

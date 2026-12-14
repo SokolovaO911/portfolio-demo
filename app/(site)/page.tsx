@@ -1,14 +1,16 @@
 import Image from "next/image";
 import { Button } from "@/components/Button/Button";
-import { WorkCard } from "@/components/WorkCard/WorkCard";
 import heroPhoto from "@/assets/hero-photo.jpg";
 import decorSquiggle from "@/assets/decor-squiggle.png";
-import { projects } from "./projects/data";
+import { getPublishedWork } from "@/lib/work";
+import { WorkList } from "./projects/WorkList";
 import { AboutSection } from "./sections/AboutSection";
 import { ContactsSection } from "./sections/ContactsSection";
 import { GetInTouchSection } from "./sections/GetInTouchSection";
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getPublishedWork();
+
   return (
     <>
       <section id="hero" className="flex flex-col gap-8 md:grid md:grid-cols-8 md:gap-x-0 md:pb-section tablet:flex tablet:flex-row tablet:items-start tablet:gap-0 lg:items-stretch">
@@ -67,28 +69,9 @@ export default function Home() {
         </div>
         <div className="relative md:left-1/2 md:flex md:w-screen md:-translate-x-1/2">
         <div aria-hidden="true" className="hidden w-cards-offset shrink-0 md:block" />
-        <ul className="grid gap-6 md:w-cards md:grid-cols-3">
-          {projects.map((project) => (
-            <li key={project.slug} className="flex">
-              <WorkCard
-                className="w-full"
-                title={project.title}
-                meta={project.cardMeta}
-                description={project.cardDescription}
-                tags={project.cardTags}
-                linkLabel="View case study"
-                image={project.cover}
-                imageAlt={project.coverAlt}
-                imagePosition={project.coverPosition}
-                preview={project.caseImage}
-                previewAlt={project.caseImageAlt}
-                previewZoom={project.previewZoom}
-                surface="accent"
-                href={`/projects/${project.slug}`}
-              />
-            </li>
-          ))}
-        </ul>
+        <div className="md:w-cards">
+          <WorkList items={projects} surface="accent" />
+        </div>
         </div>
         <div className="relative grid gap-6 md:mt-section md:grid-cols-2 md:justify-center md:gap-8 md:self-center">
           <Button href="/#get-in-touch" size="lg" surface="accent" className="w-full">

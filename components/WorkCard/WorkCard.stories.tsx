@@ -48,6 +48,8 @@ const meta = {
       options: [undefined, "top", "bottom"],
       description: "Збільшення превʼю від верхнього краю (ховає низ) або нижнього (ховає верх)",
     },
+    aligned: { control: "boolean", description: "Вирівнювання рядків між сусідніми картками в сітці" },
+    role: { control: "text", description: "Роль у проєкті (порожньо: не показується)" },
     tags: { control: "text", description: "Рядок навичок під описом" },
     linkLabel: {
       control: "text",
@@ -82,7 +84,8 @@ export const WithPreview: Story = {
     previewAlt: "MindfullMood case study preview",
     previewZoom: undefined,
     surface: "accent",
-    meta: "Responsive website · 2 months",
+    meta: "Responsive website · 2 months · 2025",
+    role: "UI/UX design (solo project)",
     description:
       "A self-care platform for wellbeing through mindfulness, meditation, and journaling.",
     tags: "UX Research · UI Kit · Responsive Design",

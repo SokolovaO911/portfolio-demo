@@ -44,7 +44,7 @@ npm run lint
 
 ## Структура
 
-- `app/`: сторінка, `SiteHeader`, `SiteFooter`, блоки в `app/sections/`, кейси в `app/projects/`;
+- `app/`: сторінка, `SiteHeader`, `SiteFooter`, блоки в `app/(site)/sections/`, кейси в `app/(site)/projects/`;
 - `components/`: компоненти дизайн-системи;
 - `stories/`: сторінка з токенами;
 - `assets/`: зображення і декор;

@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
-import "./globals.css";
+import { pageMeta, SITE_URL } from "@/lib/seo";
+import "../globals.css";
 
 export const metadata: Metadata = {
-  title: "Olha Sokolova — Junior UI/UX Designer",
-  description:
+  metadataBase: new URL(SITE_URL),
+  ...pageMeta(
+    "Olha Sokolova — Junior UI/UX Designer",
     "Junior UI/UX designer creating apps and platforms with social impact. Helping people achieve their goals without unnecessary steps.",
+  ),
 };
 
 export default function RootLayout({

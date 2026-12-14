@@ -32,6 +32,10 @@ export type WorkCardProps = {
   linkLabel?: string;
   /** Рядок над описом: тип і термін, наприклад «Mobile app · 1 month». */
   meta?: string;
+  /** Твоя роль у проєкті, наприклад «UI/UX design». */
+  role?: string;
+  /** Для ряду карток: назва, дані, опис і навички стоять на одній висоті в сусідніх картках (від 768 px). */
+  aligned?: boolean;
   /** Додаткові класи для розміщення (ширина, відступи зовні). */
   className?: string;
 };
@@ -59,6 +63,8 @@ export function WorkCard({
   surface = "canvas",
   showTitle = true,
   meta,
+  role,
+  aligned = false,
   preview,
   previewAlt = "",
   previewZoom,
@@ -68,7 +74,7 @@ export function WorkCard({
   className = "",
 }: WorkCardProps) {
   return (
-    <Link href={href} className={[card, focusBySurface[surface], className].filter(Boolean).join(" ")}>
+    <Link href={href} className={[card, aligned && "md:row-span-7 md:grid md:grid-rows-subgrid md:gap-y-2", focusBySurface[surface], className].filter(Boolean).join(" ")}>
       {preview ? (
         <EraseReveal front={image} back={preview} backAlt={previewAlt} zoom={previewZoom} />
       ) : (
@@ -79,11 +85,12 @@ export function WorkCard({
           className={`aspect-cover w-full object-cover ${imagePosition === "top" ? "object-top" : "object-center"}`}
         />
       )}
-      <span className="flex flex-1 flex-col gap-2">
+      <span className={aligned ? "flex flex-1 flex-col gap-2 md:contents" : "flex flex-1 flex-col gap-2"}>
         <span className={showTitle ? "block text-lead" : "sr-only"}>{title}</span>
         {meta ? (
           <span className="block text-caption uppercase">{meta}</span>
         ) : null}
+        {role ? <span className="block text-note">{role}</span> : null}
         {linkLabel ? (
           <>
             <span className="block text-body">{description}</span>

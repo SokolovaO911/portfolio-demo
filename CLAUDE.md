@@ -4,11 +4,14 @@
 
 ## Проєкт і стек
 
-Сайт-портфоліо UI/UX-дизайнерки: одна головна сторінка з блоками (projects, about, contacts, get-in-touch; секції в `app/sections/`) і сторінки кейсів `/projects/<slug>`. Меню й кнопки ведуть на блоки головної через якорі (`/#projects`), на сторінки `/about` і `/contact` та на форму `/contact#contact-form`; старі адреси (`/projects`, `/contacts`, `/get-in-touch`) перенаправлені в `next.config.ts`. Темна тема, прямі кути, жовтий акцент.
+Сайт-портфоліо UI/UX-дизайнерки: одна головна сторінка з блоками (projects, about, contacts, get-in-touch; секції в `app/(site)/sections/`) і сторінки кейсів `/projects/<slug>`. Меню й кнопки ведуть на блоки головної через якорі (`/#projects`), на сторінки `/about` і `/contact` та на форму `/contact#contact-form`; список кейсів — `/projects`; старі адреси (`/contacts`, `/get-in-touch`) перенаправлені в `next.config.ts`. Темна тема, прямі кути, жовтий акцент.
 
 - Next.js (App Router), TypeScript, Tailwind CSS v4.
 - Сторінки в `app/`, компоненти в `components/`, Storybook у `.storybook/` і `stories/`.
-- Картинки в `assets/`, резюме (PDF) у `public/`.
+- Картинки в `assets/`, резюме (PDF) у `public/`. Картинки кейсів з Keystatic лежать у `public/images/work/`.
+- CMS Keystatic (поки локальний режим): конфіг `keystatic.config.ts`, кейси `content/work/<slug>/index.mdoc`, адмінка `/keystatic`.
+- Кейси на сайті читає `lib/work.ts`: чернетки відфільтровані, порядок за полем Order.
+- Два кореневі layout: сайт `app/(site)/layout.tsx`, адмінка `app/(admin)/layout.tsx`.
 - Скрипти: `npm run dev`, `npm run build`, `npm run storybook`.
 
 ## Робота з Git
@@ -71,13 +74,13 @@
 - Використовуй готові компоненти замість нових.
 - Кожен інтерактивний елемент має стани default, hover, focus, disabled. Поле форми має ще й стан помилки.
 - Вимкнена кнопка: `aria-disabled` з поясненням, а не атрибут `disabled`.
-- Картинки лежать у `assets/` і імпортуються (`import cover from "@/assets/cover.jpg"`), не з `public/`.
-- Секції сторінки (`app/sections/`) не є компонентами системи й історій у Storybook не потребують. Історія потрібна лише новим або зміненим компонентам системи (`components/`).
+- Картинки лежать у `assets/` і імпортуються (`import cover from "@/assets/cover.jpg"`), не з `public/`. Виняток: картинки кейсів з Keystatic лежать у `public/images/work/`.
+- Секції сторінки (`app/(site)/sections/`) не є компонентами системи й історій у Storybook не потребують. Історія потрібна лише новим або зміненим компонентам системи (`components/`).
 - Після змін у компоненті онови його історію й документацію в Storybook у тому ж кроці. Змінився `@theme`: онови `stories/Tokens.mdx` і перезапусти `npm run dev`.
 - Кнопка прямокутна, жовта, текст `canvas`. Мазок пензля зі старого сайту не переносимо.
 - Картки проєктів жовті (`accent`), текст `canvas`; при наведенні заливка `canvas`, текст `ink`, межа `accent` лишається.
 - Файл резюме лишається зі старим прізвищем (`Olha_Okulevych_Resume.pdf`), на сайті ім'я Olha Sokolova.
-- Шапка і футер — лише в `app/layout.tsx`, сторінки їх не повторюють.
+- Шапка і футер — лише в `app/(site)/layout.tsx`, сторінки їх не повторюють.
 
 ### Винятки
 
@@ -96,7 +99,7 @@
 
 ## Форма заявки
 
-- Форма: `app/sections/ContactForm.tsx` (клієнт), перевірка полів у `app/sections/contactValidation.ts` (спільна для клієнта й сервера).
+- Форма: `app/(site)/sections/ContactForm.tsx` (клієнт), перевірка полів у `app/(site)/sections/contactValidation.ts` (спільна для клієнта й сервера).
 - Прийом заявок: `app/api/contact/route.ts`. Перевіряє пастку для ботів (поле `ref_code`), поля, і надсилає лист через Resend REST API (`https://api.resend.com/emails`). Пакет `resend` не використовуємо.
 - Лист: від `Portfolio <onboarding@resend.dev>`, `reply_to` — пошта відвідувача, текст простий, без HTML. Отримувач: `CONTACT_TO_EMAIL` або пошта з коду.
 - Ключ у змінній `RESEND_API_KEY`: у `.env.local` і на Vercel (Production і Preview). Файли `.env*` не читаємо, ключ у код і в чат не пишемо.

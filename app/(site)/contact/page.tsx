@@ -1,10 +1,14 @@
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { Button } from "@/components/Button/Button";
 import decorHand from "@/assets/decor-hand-contact.png";
 import { ContactForm } from "../sections/ContactForm";
 import { CopyEmailButton } from "../sections/CopyEmailButton";
 
-export const metadata = { title: "Contact — Olha Sokolova" };
+export const metadata = pageMeta(
+  "Contact — Olha Sokolova",
+  "Get in touch with Olha Sokolova, junior UI/UX designer.",
+);
 
 const EMAIL = "okulevycholha@gmail.com";
 

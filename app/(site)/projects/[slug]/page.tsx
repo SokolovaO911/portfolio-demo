@@ -1,0 +1,89 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Button } from "@/components/Button/Button";
+import { pageMeta } from "@/lib/seo";
+import { getPublishedWork } from "@/lib/work";
+import { WorkList } from "../WorkList";
+import { CaseContent } from "./CaseContent";
+
+type Params = { slug: string };
+
+// Адреси, яких немає в списку (зокрема чернетки), показують «не знайдено».
+export const dynamicParams = false;
+
+export async function generateStaticParams(): Promise<Params[]> {
+  return (await getPublishedWork()).map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }) {
+  const { slug } = await params;
+  const item = (await getPublishedWork()).find((work) => work.slug === slug);
+  if (!item) return {};
+  const { title, description, ogImage } = item.entry;
+  return pageMeta(`${title} — Olha Sokolova`, description, ogImage ?? undefined);
+}
+
+const linkStyle =
+  "text-lead text-accent underline underline-offset-link hover:text-ink " +
+  "focus-visible:outline-focus focus-visible:outline-accent";
+
+export default async function ProjectPage({ params }: { params: Promise<Params> }) {
+  const { slug } = await params;
+  const items = await getPublishedWork();
+  const index = items.findIndex((work) => work.slug === slug);
+  if (index === -1) notFound();
+
+  const { entry } = items[index];
+  const others = items.filter((work) => work.slug !== slug);
+  const next = items.length > 1 ? items[(index + 1) % items.length] : null;
+  const { node } = await entry.content();
+
+  const meta = [
+    { label: "Type", value: entry.type },
+    { label: "Role", value: entry.role },
+    { label: "Year", value: String(entry.year) },
+    { label: "Duration", value: entry.duration },
+    { label: "Tools", value: entry.tools },
+  ].filter((item) => item.value);
+
+  return (
+    <>
+      <div className="flex flex-col gap-6">
+        <Link href="/projects" className={`${linkStyle} text-center md:self-start md:text-left`}>
+          ← All projects
+        </Link>
+        <h1 className="text-heading text-ink">{entry.title}</h1>
+        <dl className="grid gap-6 border-y border-line py-6 md:grid-cols-3">
+          {meta.map((item) => (
+            <div key={item.label} className="flex flex-col gap-2">
+              <dt className="text-caption uppercase text-accent">{item.label}</dt>
+              <dd className="text-small text-ink">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <CaseContent node={node} />
+
+      {others.length > 0 ? (
+        <section aria-labelledby="other-projects" className="flex flex-col gap-6">
+          <h2 id="other-projects" className="text-lead text-ink">
+            Other projects
+          </h2>
+          <WorkList items={others} />
+        </section>
+      ) : null}
+
+      <div className="flex flex-col gap-6 md:flex-row md:flex-wrap md:items-center md:justify-center">
+        <Button href="/" variant="secondary" size="lg" className="w-full md:w-auto">
+          Back to home
+        </Button>
+        {next ? (
+          <Link href={`/projects/${next.slug}`} className={`text-center ${linkStyle}`}>
+            Next project<span className="sr-only">: {next.entry.title}</span> →
+          </Link>
+        ) : null}
+      </div>
+    </>
+  );
+}
