@@ -8,7 +8,7 @@ import type { NavigationProps } from "@/components/Navigation/Navigation";
 /** Меню шапки: подсвечивает пункт текущей страницы. */
 export function SiteNav(props: Omit<NavigationProps, "activeHref">) {
   const pathname = usePathname();
-  const activeHref = pathname.startsWith("/projects") ? "/projects" : pathname;
+  const activeHref = pathname.startsWith("/work") ? "/work" : pathname;
   return <Navigation {...props} activeHref={activeHref} />;
 }
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SiteContactButton, SiteNav } from "./SiteNav";
 
 const items = [
-  { label: "Projects", href: "/projects" },
+  { label: "Projects", href: "/work" },
   { label: "About Me", href: "/about" },
 ];
 

@@ -3,7 +3,7 @@ import { publicImage, type Work } from "@/lib/work";
 
 type Props = { items: Work[]; surface?: "canvas" | "accent" };
 
-/** Ряд карток кейсів: головна, /projects і блок «Other projects». */
+/** Ряд карток кейсів: головна, /work і блок «Other projects». */
 export async function WorkList({ items, surface = "canvas" }: Props) {
   const cards = await Promise.all(
     items.map(async ({ slug, entry }) => ({
@@ -31,7 +31,7 @@ export async function WorkList({ items, surface = "canvas" }: Props) {
             preview={preview}
             previewAlt={entry.previewAlt}
             surface={surface}
-            href={`/projects/${slug}`}
+            href={`/work/${slug}`}
           />
         </li>
       ))}

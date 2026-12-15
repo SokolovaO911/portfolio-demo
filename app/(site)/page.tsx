@@ -3,7 +3,7 @@ import { Button } from "@/components/Button/Button";
 import heroPhoto from "@/assets/hero-photo.jpg";
 import decorSquiggle from "@/assets/decor-squiggle.png";
 import { getPublishedWork } from "@/lib/work";
-import { WorkList } from "./projects/WorkList";
+import { WorkList } from "./work/WorkList";
 import { AboutSection } from "./sections/AboutSection";
 import { ContactsSection } from "./sections/ContactsSection";
 import { GetInTouchSection } from "./sections/GetInTouchSection";

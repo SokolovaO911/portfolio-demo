@@ -62,7 +62,7 @@ const meta = {
       "Redesign of a website for a company that brings people together through adventure games.",
     image: cover,
     imageAlt: "Redesigned website shown on a desktop screen",
-    href: "/projects/website-redesign",
+    href: "/work/website-redesign",
     imagePosition: "center",
     showTitle: true,
     surface: "canvas",

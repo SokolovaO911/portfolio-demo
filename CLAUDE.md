@@ -4,7 +4,7 @@
 
 ## Проєкт і стек
 
-Сайт-портфоліо UI/UX-дизайнерки: одна головна сторінка з блоками (projects, about, contacts, get-in-touch; секції в `app/(site)/sections/`) і сторінки кейсів `/projects/<slug>`. Меню й кнопки ведуть на сторінки `/projects`, `/about` і `/contact` та на форму `/contact#contact-form`; старі адреси (`/contacts`, `/get-in-touch`) перенаправлені в `next.config.ts`. Темна тема, прямі кути, жовтий акцент.
+Сайт-портфоліо UI/UX-дизайнерки: одна головна сторінка з блоками (projects, about, contacts, get-in-touch; секції в `app/(site)/sections/`) і сторінки кейсів `/work/<slug>`. Меню й кнопки ведуть на сторінки `/work`, `/about` і `/contact` та на форму `/contact#contact-form`; старі адреси (`/contacts`, `/get-in-touch`) перенаправлені в `next.config.ts`. Темна тема, прямі кути, жовтий акцент.
 
 - Next.js (App Router), TypeScript, Tailwind CSS v4.
 - Сторінки в `app/`, компоненти в `components/`, Storybook у `.storybook/` і `stories/`.

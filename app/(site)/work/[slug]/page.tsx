@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   return (
     <>
       <div className="flex flex-col gap-6">
-        <Link href="/projects" className={`${linkStyle} text-center md:self-start md:text-left`}>
+        <Link href="/work" className={`${linkStyle} text-center md:self-start md:text-left`}>
           ← All projects
         </Link>
         <h1 className="text-heading text-ink">{entry.title}</h1>
@@ -77,7 +77,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           Back to home
         </Button>
         {next ? (
-          <Link href={`/projects/${next.slug}`} className={`text-center ${linkStyle}`}>
+          <Link href={`/work/${next.slug}`} className={`text-center ${linkStyle}`}>
             Next project<span className="sr-only">: {next.entry.title}</span> →
           </Link>
         ) : null}
