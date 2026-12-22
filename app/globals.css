@@ -148,3 +148,9 @@ body {
     opacity: 1;
   }
 }
+
+/* Crossfade між сторінками (app/(site)/motion/PageTransition.tsx). */
+::view-transition-old(.page),
+::view-transition-new(.page) {
+  animation-duration: 200ms;
+}
