@@ -9,6 +9,7 @@
 - Next.js (App Router), TypeScript, Tailwind CSS v4.
 - Сторінки в `app/`, компоненти в `components/`, Storybook у `.storybook/` і `stories/`.
 - Картинки в `assets/`, резюме (PDF) у `public/`. Картинки кейсів з Keystatic лежать у `public/images/work/`.
+- Анімації: GSAP (`gsap`, `@gsap/react`), підключення в `lib/gsap.ts`. Інших бібліотек руху (`motion`, `framer-motion`) не додаємо.
 - CMS Keystatic: конфіг `keystatic.config.ts`, кейси `content/work/<slug>/index.mdoc`, адмінка `/keystatic`. На живому сайті режим GitHub (зберігає в `main`), локально локальний; `NEXT_PUBLIC_KEYSTATIC_GITHUB=1` вмикає GitHub локально. Перед роботою роби `git pull`. Адмінку в продакшені не вимикати. Превʼю чернеток: `app/preview/`, плашка `app/(site)/PreviewBanner.tsx`, читання з GitHub у `lib/work.ts`.
 - Кейси на сайті читає `lib/work.ts`: чернетки відфільтровані, порядок за полем Order.
 - Два кореневі layout: сайт `app/(site)/layout.tsx`, адмінка `app/(admin)/layout.tsx`.
