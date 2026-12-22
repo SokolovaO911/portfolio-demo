@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
 }
 
 const linkStyle =
-  "text-lead text-accent underline underline-offset-link hover:text-ink " +
+  "text-lead text-accent underline underline-offset-link hover:text-ink transition-colors duration-200 outline-accent " +
   "focus-visible:outline-focus focus-visible:outline-accent";
 
 export default async function ProjectPage({ params }: { params: Promise<Params> }) {

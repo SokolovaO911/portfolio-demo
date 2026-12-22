@@ -24,6 +24,7 @@ export type FormFieldProps = Omit<ComponentPropsWithoutRef<"input">, "id" | "req
 
 const input =
   "w-full rounded-control border px-4 py-3 text-small text-ink font-sans " +
+  "transition-colors duration-200 ease-out outline-accent " +
   "placeholder:text-ink-muted " +
   "focus:outline-focus focus:outline-accent " +
   "disabled:bg-canvas disabled:text-ink-muted disabled:cursor-not-allowed";

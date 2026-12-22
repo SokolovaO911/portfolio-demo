@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CopyEmailButton } from "./CopyEmailButton";
 
 const linkStyle =
-  "text-accent underline underline-offset-link hover:text-ink " +
+  "text-accent underline underline-offset-link hover:text-ink transition-colors duration-200 outline-accent " +
   "focus-visible:outline-focus focus-visible:outline-accent";
 
 export function ContactsSection() {

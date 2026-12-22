@@ -31,7 +31,7 @@ export function CopyEmailButton({
         onClick={copy}
         aria-label="Copy email"
         title="Copy email"
-        className="inline-flex items-center justify-center border border-ink-muted p-2 text-ink hover:border-accent hover:text-accent focus-visible:outline-focus focus-visible:outline-accent"
+        className="inline-flex items-center justify-center border border-ink-muted p-2 text-ink hover:border-accent hover:text-accent transition duration-200 outline-accent motion-safe:active:scale-95 focus-visible:outline-focus focus-visible:outline-accent"
       >
         <svg
           aria-hidden="true"

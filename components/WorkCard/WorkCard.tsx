@@ -43,11 +43,12 @@ export type WorkCardProps = {
 const card =
   "group flex flex-col gap-4 rounded-card border border-accent bg-accent p-4 text-canvas font-sans " +
   "hover:bg-canvas hover:text-ink " +
+  "transition duration-200 ease-out motion-safe:hover:-translate-y-2 motion-safe:active:translate-y-0 " +
   "focus-visible:outline-focus";
 
 const focusBySurface = {
-  canvas: "focus-visible:outline-accent",
-  accent: "focus-visible:outline-canvas",
+  canvas: "outline-accent focus-visible:outline-accent",
+  accent: "outline-canvas focus-visible:outline-canvas",
 };
 
 /**
@@ -75,16 +76,20 @@ export function WorkCard({
 }: WorkCardProps) {
   return (
     <Link href={href} className={[card, aligned && "md:row-span-7 md:grid md:grid-rows-subgrid md:gap-y-2", focusBySurface[surface], className].filter(Boolean).join(" ")}>
-      {preview ? (
-        <EraseReveal front={image} back={preview} backAlt={previewAlt} zoom={previewZoom} />
-      ) : (
-        <Image
-          src={image}
-          alt={imageAlt}
-          sizes="(min-width: 48em) 33vw, 100vw"
-          className={`aspect-cover w-full object-cover ${imagePosition === "top" ? "object-top" : "object-center"}`}
-        />
-      )}
+      <span className="block overflow-hidden">
+        <span className="block transition duration-300 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105">
+          {preview ? (
+            <EraseReveal front={image} back={preview} backAlt={previewAlt} zoom={previewZoom} />
+          ) : (
+            <Image
+              src={image}
+              alt={imageAlt}
+              sizes="(min-width: 48em) 33vw, 100vw"
+              className={`aspect-cover w-full object-cover ${imagePosition === "top" ? "object-top" : "object-center"}`}
+            />
+          )}
+        </span>
+      </span>
       <span className={aligned ? "flex flex-1 flex-col gap-2 md:contents" : "flex flex-1 flex-col gap-2"}>
         <span className={showTitle ? "block text-lead" : "sr-only"}>{title}</span>
         {meta ? (

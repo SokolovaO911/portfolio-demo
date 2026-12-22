@@ -38,21 +38,24 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const base =
   "inline-flex items-center justify-center border rounded-control font-sans text-center " +
+  "transition duration-200 ease-out " +
   "focus-visible:outline-focus focus-visible:outline-accent";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-accent border-accent text-canvas hover:bg-ink hover:border-ink",
+  primary:
+    "bg-accent border-accent text-canvas outline-accent hover:bg-ink hover:border-ink motion-safe:active:scale-95",
   secondary:
-    "bg-transparent border-ink-muted text-ink hover:border-accent hover:text-accent",
+    "bg-transparent border-ink-muted text-ink outline-accent hover:border-accent hover:text-accent " +
+    "motion-safe:active:scale-95",
 };
 
 const accentSurface: Record<ButtonVariant, string> = {
   primary:
     "bg-canvas border-canvas text-accent hover:bg-accent hover:text-canvas " +
-    "focus-visible:outline-canvas",
+    "outline-canvas focus-visible:outline-canvas motion-safe:active:scale-95",
   secondary:
     "bg-transparent border-canvas text-canvas hover:bg-canvas hover:text-ink " +
-    "focus-visible:outline-canvas",
+    "outline-canvas focus-visible:outline-canvas motion-safe:active:scale-95",
 };
 
 const disabledStyles: Record<ButtonVariant, string> = {

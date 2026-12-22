@@ -21,6 +21,7 @@ export type NavigationProps = {
 
 const link =
   "block whitespace-nowrap py-2 text-lead font-sans lg:py-0 " +
+  "transition-colors duration-200 outline-accent " +
   "focus-visible:outline-focus focus-visible:outline-accent";
 
 /**

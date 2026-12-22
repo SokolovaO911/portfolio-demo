@@ -35,6 +35,7 @@ const meta: Meta<ButtonStoryProps> = {
 export default meta;
 type Story = StoryObj<ButtonStoryProps>;
 
+/** Стани: наведіть курсор, затисніть кнопку (стискається), перейдіть клавішею Tab (контур видно одразу). */
 export const Playground: Story = {};
 
 export const OnAccent: Story = {

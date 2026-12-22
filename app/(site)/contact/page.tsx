@@ -14,7 +14,7 @@ export const metadata = pageMeta(
 const EMAIL = "okulevycholha@gmail.com";
 
 const linkStyle =
-  "text-accent underline underline-offset-link hover:text-ink " +
+  "text-accent underline underline-offset-link hover:text-ink transition-colors duration-200 outline-accent " +
   "focus-visible:outline-focus focus-visible:outline-accent";
 
 export default function ContactsPage() {

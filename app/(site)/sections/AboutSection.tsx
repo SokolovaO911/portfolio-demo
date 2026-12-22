@@ -42,7 +42,7 @@ export function AboutSection() {
         <p className="text-left">
           <Link
             href="/about"
-            className="text-accent underline underline-offset-link hover:text-ink focus-visible:outline-focus focus-visible:outline-accent"
+            className="text-accent underline underline-offset-link hover:text-ink transition-colors duration-200 outline-accent focus-visible:outline-focus focus-visible:outline-accent"
           >
             More about me
           </Link>

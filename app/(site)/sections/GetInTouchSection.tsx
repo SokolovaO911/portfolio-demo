@@ -15,7 +15,7 @@ export function GetInTouchSection() {
           More ways to get in touch are on the{" "}
           <Link
             href="/contact"
-            className="text-accent underline underline-offset-link hover:text-ink focus-visible:outline-focus focus-visible:outline-accent"
+            className="text-accent underline underline-offset-link hover:text-ink transition-colors duration-200 outline-accent focus-visible:outline-focus focus-visible:outline-accent"
           >
             Contact page
           </Link>

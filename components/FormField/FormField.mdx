@@ -36,7 +36,7 @@ import * as FormFieldStories from "./FormField.stories";
 ## Варіанти і стани
 
 - Default: заливка `surface`, межа `ink-muted` (5,7:1 до фону), текст `ink` (15,7:1).
-- Hover: межа стає `ink`.
+- Hover: межа стає `ink`, плавно за 200 мс.
 - Focus: контур `outline-focus` кольору `accent`, контраст до фону 14,3:1.
 - Заповнене: те саме, що default, але з текстом. Перемикається полем `defaultValue` у Controls.
 - Помилка: межа `danger`, під полем іконка і текст помилки кольору `danger` (7,2:1 на фоні `canvas`). Поле позначається `aria-invalid`, текст помилки звʼязаний із ним через `aria-describedby`.
