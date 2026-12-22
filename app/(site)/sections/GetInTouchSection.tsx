@@ -6,10 +6,10 @@ import { ContactForm } from "./ContactForm";
 export function GetInTouchSection() {
   return (
     <section id="get-in-touch" aria-labelledby="get-in-touch-title" className="relative flex flex-col gap-8">
-      <h2 id="get-in-touch-title" className="text-heading text-ink">
+      <h2 data-reveal="words" id="get-in-touch-title" className="text-heading text-ink">
         Have a question or a project in mind?
       </h2>
-      <div className="flex max-w-prose flex-col gap-8">
+      <div data-reveal="items" className="flex max-w-prose flex-col gap-8">
         <ContactForm />
         <p className="text-small text-ink">
           More ways to get in touch are on the{" "}

@@ -6,6 +6,7 @@ import { publicImage } from "@/lib/work";
 async function CaseImage({ src, alt }: { src: string; alt?: string }) {
   return (
     <Image
+      data-reveal="photo"
       {...(await publicImage(src))}
       alt={alt ?? ""}
       sizes="(min-width: 70em) 67em, 100vw"
@@ -17,7 +18,7 @@ async function CaseImage({ src, alt }: { src: string; alt?: string }) {
 /** Підзаголовки тексту: рівні 1–6 з адмінки стають h2–h6 під заголовком кейсу. */
 function Heading({ level, children }: { level: number; children: React.ReactNode }) {
   const Tag = `h${Math.min(Math.max(level - 1, 2), 6)}` as "h2";
-  return <Tag className="text-lead text-ink">{children}</Tag>;
+  return <Tag data-reveal="words" className="text-lead text-ink">{children}</Tag>;
 }
 
 /** Абзац із самою картинкою не обмежується шириною тексту. */
@@ -25,13 +26,13 @@ function Paragraph({ children }: { children: React.ReactNode }) {
   const parts = React.Children.toArray(children);
   const onlyImages = parts.every((part) => React.isValidElement(part) && part.type === CaseImage);
   if (onlyImages) return <>{children}</>;
-  return <p className="text-body text-ink">{children}</p>;
+  return <p data-reveal="fade" className="text-body text-ink">{children}</p>;
 }
 
 function List({ ordered, children }: { ordered: boolean; children: React.ReactNode }) {
   const Tag = ordered ? "ol" : "ul";
   return (
-    <Tag className={`pl-6 text-body text-ink ${ordered ? "list-decimal" : "list-disc"}`}>
+    <Tag data-reveal="items" className={`pl-6 text-body text-ink ${ordered ? "list-decimal" : "list-disc"}`}>
       {children}
     </Tag>
   );

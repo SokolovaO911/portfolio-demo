@@ -14,7 +14,7 @@ export async function WorkList({ items, surface = "canvas" }: Props) {
     })),
   );
   return (
-    <ul className="grid gap-6 md:grid-cols-3">
+    <ul data-reveal="items" className="grid gap-6 md:grid-cols-3">
       {cards.map(({ slug, entry, image, preview }) => (
         <li key={slug} className="flex md:row-span-7 md:grid md:grid-rows-subgrid md:gap-y-2">
           <WorkCard

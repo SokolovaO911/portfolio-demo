@@ -127,3 +127,24 @@ body {
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
 }
+
+/* Анімації появи (app/(site)/motion/PageMotion.tsx): елементи приховані до старту,
+   щоб не блимали. Без JavaScript усе видно одразу. */
+@media (scripting: enabled) {
+  [data-intro],
+  [data-reveal]:not([data-reveal="items"]),
+  [data-reveal="items"] > * {
+    opacity: 0;
+  }
+
+  /* Запобіжник: якщо скрипт не завантажився, за 5 с усе показується. */
+  html:not([data-motion-ready]) :is([data-intro], [data-reveal]:not([data-reveal="items"]), [data-reveal="items"] > *) {
+    animation: motion-failsafe 0s 5s forwards;
+  }
+}
+
+@keyframes motion-failsafe {
+  to {
+    opacity: 1;
+  }
+}

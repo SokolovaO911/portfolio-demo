@@ -25,10 +25,10 @@ export function AboutSection() {
         className="pointer-events-none -mr-8 ml-auto w-2/3 -scale-x-100 md:-mt-6 md:w-1/3 tablet:hidden"
       />
       <div className="flex flex-col gap-6 tablet:flex-1">
-      <h2 id="about-title" className="text-heading text-ink">
+      <h2 data-reveal="words" id="about-title" className="text-heading text-ink">
         Hi, I’m Olha Sokolova, a junior UI/UX designer.
       </h2>
-      <div className="flex flex-col gap-6 text-justify text-body text-ink">
+      <div data-reveal="items" className="flex flex-col gap-6 text-justify text-body text-ink">
         <p>
           I have one year of experience from my studies in UI/UX and graphic
           design. I make interfaces{" "}
