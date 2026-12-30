@@ -1,0 +1,120 @@
+---
+title: 'My portfolio website: from plan to live site'
+type: Student project, portfolio website
+platform: Responsive website
+role: Visual design (code by Claude Code)
+tools: >-
+  Figma, Claude Code, Next.js, TypeScript, Tailwind CSS, Storybook, Keystatic,
+  GSAP, Resend, Vercel
+year: 2026
+tags:
+  - UI Design
+  - Information Architecture
+  - AI-assisted Development
+description: How I designed my portfolio and built it with Claude Code.
+cover: /images/work/portfolio-website/cover.jpg
+coverAlt: Home page of Olha Sokolova's portfolio
+preview: /images/work/portfolio-website/preview.jpg
+ogImage: /images/work/portfolio-website/ogImage.jpg
+order: 4
+draft: false
+---
+Student project: my own portfolio website.
+
+## Overview
+
+This is my portfolio website as a junior UI/UX designer, with three student case studies. I was responsible for the visual design, and Claude wrote the code.
+
+## Task and constraints
+
+I needed a website in English to look for a UI/UX job in Freiburg and the surrounding area. All three projects are student work, with no interviews, tests or metrics behind them.
+
+## My role
+
+I did the visuals, Claude did the code.
+Tools: Figma, Claude Code, Next.js, TypeScript, Tailwind CSS, Storybook, Keystatic, GSAP, Resend, Vercel.
+
+## Decision 1: work first, then about me
+
+At first the “About me” block was above the case studies. After scrolling through the site several times with a critical eye, I swapped them: in the first seconds, without wasting time, an employer needs to see my work, and then, if it interests them, learn more about me.
+If a visitor opens at least one case study (the site statistics show this), I consider that the portfolio has done its job.
+
+![Home page before: About me above the projects](/images/work/portfolio-website/%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B51-%D0%B4%D0%BE.webp)
+
+![Home page after: projects first](/images/work/portfolio-website/%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B51-%D0%BF%D0%BE%D1%81%D0%BB%D0%B5.webp)
+
+Подпись: Before: “About me” above the projects. After: projects first.
+
+## Decision 2: contacts and form on one page
+
+I noticed that people had to take extra, unnecessary steps. At first these were two separate pages, but while testing how one moves through the site, I realised this made no sense. It is much more logical and convenient to bring the two blocks together under one link. Visitors decide what suits them better, filling in the form or writing to me directly, without switching between pages.
+I will watch where people contact me from: whether a message came through the form, or someone wrote to me by email, on Behance or on LinkedIn.
+
+![Old contacts page](/images/work/portfolio-website/%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B52-%D0%B4%D0%BE-%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D1%8B.webp)
+![Old contact form page](/images/work/portfolio-website/%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B52-%D0%B4%D0%BE-%D1%84%D0%BE%D1%80%D0%BC%D0%B0.webp)![One Contact page with contacts and form](/images/work/portfolio-website/%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B52-%D0%BF%D0%BE%D1%81%D0%BB%D0%B5.webp)
+
+Before: two pages, contacts and form. After: one Contact page.
+
+## My prompts
+
+The prompts are translated into English from the original Ukrainian and Russian.
+
+Moving the first screen from the design into code:
+
+```
+We're making my portfolio website. It will be published on Vercel.
+The site plan is attached to this message; put it in the project next to the code.
+What to do:
+1. Create a public repository named portfolio on GitHub
+   and connect this folder to it. The repository must be public, not private.
+2. Install everything the project needs to run.
+3. Bring the first screen from Figma into code, based on my screenshot.
+4. Start a local server with a preview so I can see the result.
+5. Commit and push everything to GitHub.
+If anything needs my sign-in or confirmation, tell me exactly
+what to do.
+Answer me in Russian now and from here on, except when I ask you to translate into another language.
+```
+
+Rebuilding the site on a new foundation:
+
+```
+We're starting a new project: my portfolio website. This is a rebuild
+of my site on a proper foundation, with a design system.
+The site plan is attached to this message: put it in the project
+next to the code.
+What to do:
+1. Create a project on Next.js (App Router) + TypeScript + Tailwind.
+   Remove the create-next-app starter styles and theme (--background,
+   --foreground, the dark theme media query, Geist fonts) if they
+   get in the way of the system.
+2. Create a PUBLIC repository on GitHub named portfolio-demo
+   and connect this folder to it. We work in the main branch, don't create
+   other branches.
+3. Start a local server with a preview so I can see that the project
+   runs.
+4. Commit and push everything to GitHub.
+5. Deploy everything to Vercel via the CLI.
+We are NOT moving the pages over yet: first we'll make tokens and components.
+If anything needs my sign-in or confirmation, tell me exactly
+what to do.
+```
+
+Everything worked as I asked; I only fixed some visual elements that had shifted slightly.
+
+## Where AI didn't help
+
+On the first request Claude could not create a GitHub repository or show the site locally. I created the repository and connected GitHub myself, and after that the code was on GitHub.
+
+## Plan and result
+
+Planned: “View work” and “Contact” buttons on the first screen. Now: Projects and Contact are in the header. Why: the buttons repeated the header.
+Planned: “About me” above the work. Now: the work comes first. Why: see decision 1.
+
+## Result
+
+The website is live with three case studies. Visit statistics are connected, and I will use them, together with incoming messages, to see whether the portfolio works.
+
+## What I learned
+
+The hardest part was the many small visual fixes. Next time I would think through the structure more carefully from the start, so I don't have to change it later.
