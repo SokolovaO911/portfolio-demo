@@ -65,6 +65,15 @@ function joinImages(nodes: RenderableTreeNode[]) {
   return result;
 }
 
+/** Блок коду (наприклад, промпт): довгі рядки переносяться, щоб читатися на телефоні. */
+function CodeBlock({ children }: { children: React.ReactNode }) {
+  return (
+    <pre data-reveal="fade" className="whitespace-pre-wrap break-words rounded-card bg-surface p-4 font-sans text-small text-ink">
+      {children}
+    </pre>
+  );
+}
+
 const markdocConfig: Config = {
   nodes: {
     document: { ...Markdoc.nodes.document, render: undefined },
@@ -72,6 +81,11 @@ const markdocConfig: Config = {
     paragraph: { render: "Paragraph" },
     image: { render: "CaseImage", attributes: { src: { type: String }, alt: { type: String } } },
     list: { render: "List", attributes: { ordered: { type: Boolean } } },
+    // Власний transform: стандартний вузол fence ігнорує render і завжди дає <pre>.
+    fence: {
+      attributes: Markdoc.nodes.fence.attributes,
+      transform: (node) => new Tag("CodeBlock", {}, [node.attributes.content]),
+    },
   },
 };
 
@@ -83,7 +97,7 @@ export function CaseContent({ node }: { node: Node }) {
   return (
     <div className="flex flex-col gap-6">
       {Markdoc.renderers.react(tree, React, {
-        components: { Heading, Paragraph, CaseImage, List, ImageGroup },
+        components: { Heading, Paragraph, CaseImage, List, ImageGroup, CodeBlock },
       })}
     </div>
   );
